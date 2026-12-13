@@ -6,7 +6,8 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "0 */8 * * *"
+    # Avoid the start of the hour, when GitHub Actions can delay or drop scheduled jobs.
+    - cron: "17 */8 * * *"
   workflow_dispatch:
 
 permissions:

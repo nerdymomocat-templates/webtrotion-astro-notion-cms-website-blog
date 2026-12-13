@@ -535,7 +535,8 @@ function extractCitationsFromRichTextArray(
 		newRichTexts = [...before, markerText, ...afterMarker];
 	}
 
-	return { modifiedRichTexts: newRichTexts, citations };
+	// Page-level numbering uses the order in which citations appear in the text.
+	return { modifiedRichTexts: newRichTexts, citations: citations.reverse() };
 }
 
 /**
