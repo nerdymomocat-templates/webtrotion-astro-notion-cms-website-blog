@@ -25,7 +25,7 @@ import fs from "node:fs";
 import { getBlock, getPostByPageId } from "../lib/notion/client";
 import superjson from "superjson";
 import { prepareBibliography } from "./citations";
-import { joinPlainText } from "../utils/richtext-utils";
+import { getAllRichTextLocations, joinPlainText } from "../utils/richtext-utils";
 
 const BASE_PATH = import.meta.env.BASE_URL;
 let downloadedImagesinSrc: Record<string, { default: ImageMetadata }> | null = null;
@@ -935,7 +935,20 @@ export function extractPageContent(
 	function processBlock(block: Block): void {
 		// 1. Extract and process footnotes
 		if (options.extractFootnotes && block.Footnotes && block.Footnotes.length > 0) {
-			block.Footnotes.forEach((footnote) => {
+			const markerOrder = new Map<string, number>();
+			for (const { richTexts } of getAllRichTextLocations(block)) {
+				for (const { IsFootnoteMarker, FootnoteRef } of richTexts) {
+					if (IsFootnoteMarker && FootnoteRef && !markerOrder.has(FootnoteRef)) {
+						markerOrder.set(FootnoteRef, markerOrder.size);
+					}
+				}
+			}
+			const orderedFootnotes = [...block.Footnotes].sort(
+				(a, b) =>
+					(markerOrder.get(a.Marker) ?? markerOrder.size) -
+					(markerOrder.get(b.Marker) ?? markerOrder.size),
+			);
+			orderedFootnotes.forEach((footnote) => {
 				// Assign sequential index if not already assigned
 				if (!footnote.Index) {
 					footnote.Index = ++footnoteIndex;
