@@ -314,7 +314,7 @@ function extractEndOfBlockFootnotes(
  */
 function createContentPattern(markerPrefix: string): RegExp {
 	const escapedPrefix = markerPrefix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-	return new RegExp(`^\\[\\^${escapedPrefix}([\\p{L}\\p{N}_\\-]+)\\]:\\s*`, "gmu");
+	return new RegExp(`^\\[\\^${escapedPrefix}([\\p{L}\\p{N}_\\-]+)\\]:\\s*`, "mu");
 }
 
 // Sets children array in a block
@@ -423,8 +423,6 @@ function extractStartOfChildBlocksFootnotes(
 		const firstLocation = blockLocations[0]!;
 		const blockText = joinPlainText(firstLocation.richTexts);
 
-		// Reset regex state before each exec
-		contentPattern.lastIndex = 0;
 		const match = contentPattern.exec(blockText);
 
 		if (!match) {
