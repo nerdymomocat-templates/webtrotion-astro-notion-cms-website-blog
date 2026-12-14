@@ -1,4 +1,5 @@
 import { markdownToMdast, mdxToMdast } from "satteri";
+import type { MdxJsxFlowElement, MdxJsxTextElement } from "satteri";
 import type {
 	Block,
 	Footnote,
@@ -23,7 +24,6 @@ import type {
 	TableCell as MdTableCell,
 	Html,
 } from "mdast";
-import type { MdxJsxFlowElement, MdxJsxTextElement } from "mdast-util-mdx-jsx";
 import { isRelativePath, toDeployablePublicUrl, toPublicUrl } from "./external-content-utils";
 import { SHORTCODES } from "@/constants";
 

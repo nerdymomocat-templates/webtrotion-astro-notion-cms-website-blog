@@ -46,29 +46,29 @@ const satteriExternalMdxAssets = defineMdastPlugin({
 	image(node, context) {
 		const folderName = getFolderName(context.fileURL);
 		if (!folderName) return;
-		context.setProperty(node, "url", rewriteIfRelative(node.url, folderName) as string);
+		context.setField(node, "url", rewriteIfRelative(node.url, folderName) as string);
 	},
 	link(node, context) {
 		const folderName = getFolderName(context.fileURL);
 		if (!folderName) return;
-		context.setProperty(node, "url", rewriteIfRelative(node.url, folderName) as string);
+		context.setField(node, "url", rewriteIfRelative(node.url, folderName) as string);
 	},
 	definition(node, context) {
 		const folderName = getFolderName(context.fileURL);
 		if (!folderName) return;
-		context.setProperty(node, "url", rewriteIfRelative(node.url, folderName) as string);
+		context.setField(node, "url", rewriteIfRelative(node.url, folderName) as string);
 	},
 	mdxJsxFlowElement(node, context) {
 		const folderName = getFolderName(context.fileURL);
 		if (!folderName) return;
 		const attributes = rewriteAttributes(node, folderName);
-		if (attributes) context.setProperty(node, "attributes", attributes);
+		if (attributes) context.setField(node, "attributes", attributes);
 	},
 	mdxJsxTextElement(node, context) {
 		const folderName = getFolderName(context.fileURL);
 		if (!folderName) return;
 		const attributes = rewriteAttributes(node, folderName);
-		if (attributes) context.setProperty(node, "attributes", attributes);
+		if (attributes) context.setField(node, "attributes", attributes);
 	},
 });
 

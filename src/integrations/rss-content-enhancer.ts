@@ -8,7 +8,7 @@ import { parseDocument } from "htmlparser2";
 import { DomUtils } from "htmlparser2";
 import render from "dom-serializer";
 import { renderFeedEntries } from "../lib/rss-page";
-import { Element, Text, type AnyNode } from "domhandler";
+import { Element, Text, isTag, type AnyNode } from "domhandler";
 import { createHash } from "node:crypto";
 import sharp from "sharp";
 import postcss from "postcss";
@@ -508,7 +508,7 @@ export async function addDiagramFeedImages(
 				Object.entries(variables).map(([name, input]) => [name, cssValues.cssVar(input, options)]),
 			);
 			for (const child of element.children)
-				if (DomUtils.isTag(child)) flatten(child, computedVariables, color);
+				if (isTag(child)) flatten(child, computedVariables, color);
 		};
 		flatten(svg, palette, "#222222");
 		const [red, green, blue, alpha] = color.colorToRgb("var(--pele-bg,var(--color-bgColor))", {
@@ -548,9 +548,9 @@ export async function addDiagramFeedImages(
 		const folder = path.join(distDir, "diagrams");
 		await fs.mkdir(folder, { recursive: true });
 		await fs.writeFile(path.join(folder, filename), imageBytes);
-		const block = diagram.parent && DomUtils.isTag(diagram.parent) ? diagram.parent.parent : null;
+		const block = diagram.parent && isTag(diagram.parent) ? diagram.parent.parent : null;
 		const href = new URL(pageUrl);
-		if (block && DomUtils.isTag(block) && block.attribs.id) href.hash = block.attribs.id;
+		if (block && isTag(block) && block.attribs.id) href.hash = block.attribs.id;
 		const title = DomUtils.findOne((el) => el.name === "title", original.children, false);
 		const alt = title
 			? DomUtils.textContent(title)
@@ -593,7 +593,7 @@ export async function addDiagramFeedImages(
 		const setParents = (element: Element) => {
 			for (const child of element.children) {
 				child.parent = element;
-				if (DomUtils.isTag(child)) setParents(child);
+				if (isTag(child)) setParents(child);
 			}
 		};
 		setParents(figure);

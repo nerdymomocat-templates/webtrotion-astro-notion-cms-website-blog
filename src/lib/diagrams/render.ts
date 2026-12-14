@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { parse, render } from "pele";
 import { parseDocument, DomUtils } from "htmlparser2";
 import serialize from "dom-serializer";
-import { Element } from "domhandler";
+import { Element, isTag } from "domhandler";
 import postcss from "postcss";
 import { utils as cssValues } from "@asamuzakjp/css-color";
 import { convertDiagramTheme, contrastingTextColor } from "./theme.ts";
@@ -59,7 +59,7 @@ export function renderDiagram(
 				const pixels = Number(size.endsWith("px") ? size.slice(0, -2) : size);
 				if (Number.isFinite(pixels) && pixels > 0) return pixels;
 			}
-			element = element.parent && DomUtils.isTag(element.parent) ? element.parent : null;
+			element = element.parent && isTag(element.parent) ? element.parent : null;
 		}
 		return baseFontSize;
 	});
@@ -139,7 +139,7 @@ export function renderDiagram(
 			if (className === "pele-quadrant") {
 				const id = element.attribs["data-id"];
 				for (const child of element.children) {
-					if (!DomUtils.isTag(child)) continue;
+					if (!isTag(child)) continue;
 					if (child.name === "rect") paint(child, "fill", `--diagram-quadrant-${id}-fill`);
 					if (child.name === "text") paint(child, "fill", `--diagram-quadrant-${id}-text`);
 				}
@@ -149,7 +149,7 @@ export function renderDiagram(
 				const status =
 					["crit", "done", "active"].find((s) => classes.includes(`pele-${s}`)) || "task";
 				for (const child of element.children) {
-					if (!DomUtils.isTag(child)) continue;
+					if (!isTag(child)) continue;
 					if (["rect", "polygon", "path"].includes(child.name)) {
 						paint(child, "fill", `--diagram-gantt-${status}-fill`);
 						paint(child, "stroke", `--diagram-gantt-${status}-border`);
@@ -197,7 +197,7 @@ export function renderDiagram(
 					for (const label of DomUtils.findAll((el) => el.name === "text", element.children)) {
 						const rotated =
 							label.parent &&
-							DomUtils.isTag(label.parent) &&
+							isTag(label.parent) &&
 							label.parent.attribs.transform?.includes("rotate");
 						paint(label, "fill", `--diagram-${rotated ? verticalAxis : horizontalAxis}-title`);
 					}
@@ -242,7 +242,7 @@ export function renderDiagram(
 			if (theme.hasAuthoredPieText) continue;
 			const slices = DomUtils.findAll((el) => el.attribs.class === "pele-slice", root.children);
 			const labels = group.children.filter(
-				(el): el is Element => DomUtils.isTag(el) && el.name === "text",
+				(el): el is Element => isTag(el) && el.name === "text",
 			);
 			for (const [index, label] of labels.entries()) {
 				const foreground = seriesText(slices[index]?.attribs.fill || "");
@@ -253,14 +253,14 @@ export function renderDiagram(
 		if (theme.hasAuthoredNodeText) continue;
 		const shape = group.children.find(
 			(el): el is Element =>
-				DomUtils.isTag(el) && ["rect", "polygon", "circle", "ellipse"].includes(el.name),
+				isTag(el) && ["rect", "polygon", "circle", "ellipse"].includes(el.name),
 		);
 		if (!shape || Number(shape.attribs["fill-opacity"] ?? 1) !== 1) continue;
 		const foreground = seriesText(shape.attribs.fill || "");
 		if (!foreground) continue;
 		for (const label of group.children)
 			if (
-				DomUtils.isTag(label) &&
+				isTag(label) &&
 				label.name === "text" &&
 				(label.attribs.fill === "var(--_bg)" ||
 					(!label.attribs.fill && group.attribs.class?.split(/\s+/).includes("pele-leaf")))
@@ -297,7 +297,7 @@ export function renderDiagram(
 		if (theme.hasTheme || styled) continue;
 		link.attribs.class += " diagram-link-themed";
 		for (const child of link.children) {
-			if (!DomUtils.isTag(child)) continue;
+			if (!isTag(child)) continue;
 			if (child.name === "text") child.attribs.fill = "var(--diagram-link-text)";
 		}
 	}

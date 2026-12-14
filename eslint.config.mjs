@@ -1,5 +1,4 @@
 import typescriptParser from "@typescript-eslint/parser";
-import astroParser from "astro-eslint-parser";
 import js from "@eslint/js";
 import tsPlugin from "@typescript-eslint/eslint-plugin";
 import prettierPlugin from "eslint-plugin-prettier";
@@ -28,13 +27,11 @@ export default [
 		plugins: {
 			"@typescript-eslint": tsPlugin,
 			prettier: prettierPlugin,
-			astro: astroPlugin,
 		},
 		rules: {
 			...js.configs.recommended.rules,
 			...tsPlugin.configs.recommended.rules,
 			...prettierPlugin.configs.recommended.rules,
-			...astroPlugin.configs.recommended.rules,
 			"@typescript-eslint/no-var-requires": "warn",
 			"@typescript-eslint/no-unused-vars": [
 				"warn",
@@ -43,15 +40,9 @@ export default [
 			indent: "off",
 		},
 	},
+	...astroPlugin.configs.recommended,
 	{
 		files: ["**/*.astro"], // Specific configuration for Astro files
-		languageOptions: {
-			parser: astroParser,
-			parserOptions: {
-				parser: typescriptParser,
-				extraFileExtensions: [".astro"],
-			},
-		},
 		rules: {
 			"prettier/prettier": "off",
 		},

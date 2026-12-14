@@ -87,7 +87,7 @@ import { isNotionAppUrl, parseNotionPageLink } from "./urls";
 
 const client = new Client({
 	auth: NOTION_API_SECRET,
-	notionVersion: "2026-03-11",
+	notionVersion: "2026-12-01",
 });
 
 let resolvedDataSourceId: string | null = null;
@@ -367,9 +367,30 @@ export async function getAllEntries(): Promise<Post[]> {
 
 	const queryFilters: QueryFilters = {};
 	const dataSourceId = await getResolvedDataSourceId();
+	const { propertiesRaw } = await getDataSource();
+	// Selecting only existing properties lets older templates omit optional fields.
+	const postProperties = [
+		"Page",
+		"Collection",
+		"Slug",
+		"Publish Date",
+		"Tags",
+		"Excerpt",
+		"FeaturedImage",
+		"Rank",
+		"Last Updated Date",
+		"Pinned",
+		"Bluesky Post Link",
+		"External URL",
+		"Authors",
+	];
 
 	const params: any = {
 		data_source_id: dataSourceId,
+		result_type: "page",
+		filter_properties: postProperties.filter((name) =>
+			Object.prototype.hasOwnProperty.call(propertiesRaw, name),
+		),
 		filter: {
 			and: [
 				{
