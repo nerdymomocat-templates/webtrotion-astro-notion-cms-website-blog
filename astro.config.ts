@@ -47,7 +47,6 @@ import createFoldersIfMissing from "./src/integrations/create-folders-if-missing
 import citationsInitializer from "./src/integrations/citations-initializer";
 import astroImageCacheCleanerCopier from "./src/integrations/astro-image-cache-cleaner-copier";
 import externalContentDownloader from "./src/integrations/external-content-downloader";
-import robotsTxt from "astro-robots-txt";
 import partytown from "@astrojs/partytown";
 
 const configContent = fs.readFileSync("./constants-config.json5", "utf8");
@@ -175,9 +174,6 @@ export default defineConfig({
 			config: {
 				forward: ["dataLayer.push"],
 			},
-		}),
-		robotsTxt({
-			sitemapBaseFileName: "sitemap",
 		}),
 		rssContentEnhancer(),
 		markdownExporter(),
