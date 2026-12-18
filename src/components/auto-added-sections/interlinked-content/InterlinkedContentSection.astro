@@ -5,8 +5,11 @@ import LinksToThisPage from "@/components/auto-added-sections/interlinked-conten
 import ExternalLinksInThisPage from "@/components/auto-added-sections/interlinked-content/ExternalLinksInThisPage.astro";
 import MediaLinksInThisPage from "@/components/auto-added-sections/interlinked-content/MediaLinksInThisPage.astro";
 import type { Post } from "@/lib/interfaces";
-import { getInterlinkedContentInPage, getInterlinkedContentToPage } from "@/lib/blog-helpers";
-import * as fs from "fs/promises";
+import {
+	getInterlinkedContentInPage,
+	getInterlinkedContentToPage,
+	readCachedHtmlFile,
+} from "@/lib/blog-helpers";
 import * as path from "node:path";
 
 interface Props {
@@ -57,11 +60,7 @@ const staticCachePath = path.join(
 );
 
 if (shouldUseCache) {
-	try {
-		cachedStaticInterlinkedContentHtml = await fs.readFile(staticCachePath, "utf-8");
-	} catch {
-		cachedStaticInterlinkedContentHtml = null;
-	}
+	cachedStaticInterlinkedContentHtml = await readCachedHtmlFile(staticCachePath);
 }
 ---
 

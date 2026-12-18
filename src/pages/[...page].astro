@@ -4,6 +4,7 @@ import { getAllPages, getAllPosts, getPostContentByPostId } from "@/lib/notion/c
 import {
 	getNavLink,
 	getInterlinkedContentInPage,
+	loadCachedHtml,
 	resetCurrentHeadings,
 	resetFirstImage,
 	setCurrentHeadings,
@@ -106,12 +107,7 @@ if (!page) {
 let cachedHtml = "";
 // If the page was updated before the last build, try to read the cached HTML.
 if (pageFound && shouldUseCache) {
-	const cacheFilePath = path.join(BUILD_FOLDER_PATHS["blocksHtmlCache"], `${page.Slug}.html`);
-	try {
-		cachedHtml = await fs.readFile(cacheFilePath, "utf-8");
-	} catch (e) {
-		cachedHtml = "";
-	}
+	cachedHtml = await loadCachedHtml(page.Slug, shouldUseCache);
 }
 
 // --- Headings Cache ---

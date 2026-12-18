@@ -1,6 +1,7 @@
 ---
-import { getTweet } from "./api";
+import { getCachedTweetEmbed } from "@/lib/tweet-embed-cache";
 import EmbeddedTweet from "./twitter-theme/EmbeddedTweet.astro";
+import TweetContainer from "./twitter-theme/TweetContainer.astro";
 import type { TwitterComponents } from "./twitter-theme/types";
 interface Props {
 	id: string;
@@ -9,20 +10,38 @@ interface Props {
 	onError?: ((error: any) => any) | undefined;
 }
 
-let TWEET_TOMBSTONE = "TweetTombstone";
-
 const { id, components, fetchOptions, onError } = Astro.props;
-const tweet = id
-	? await getTweet(id, fetchOptions).catch((err) => {
-			if (onError) {
-				onError(err);
-			} else {
-				console.error(err);
-			}
-		})
-	: undefined;
+const embed = id ? await getCachedTweetEmbed(id, fetchOptions) : undefined;
+if (embed?.kind === "unavailable" && onError) onError(new Error(embed.error));
 ---
 
-{tweet && tweet.__typename != TWEET_TOMBSTONE ? (
-	<EmbeddedTweet tweet={tweet!} {...(components ? { components } : {})} />
-) : null}
+{embed && (
+	<div data-tweet-retry-at={embed.kind === "unavailable" ? embed.expiresAt : undefined}>
+		{embed.kind === "tweet" ? (
+			<EmbeddedTweet tweet={structuredClone(embed.tweet)} {...(components ? { components } : {})} />
+		) : (
+			<TweetContainer>
+				{embed.kind === "oembed" ? (
+					<div class="tweet-oembed" set:html={embed.html} />
+				) : (
+					<a href={`https://x.com/i/status/${id}`} target="_blank" rel="noopener noreferrer">
+						View post on X
+					</a>
+				)}
+			</TweetContainer>
+		)}
+	</div>
+)}
+
+<style>
+	.tweet-oembed :global(blockquote) {
+		margin: 0;
+		padding: 0;
+		border: 0;
+		font-style: normal;
+		overflow-wrap: anywhere;
+	}
+	.tweet-oembed :global(p) {
+		margin: 0 0 0.75rem;
+	}
+</style>

@@ -9,6 +9,7 @@ import {
 	isExternalPost,
 	getNotionImage,
 	getImageComponentFormat,
+	loadCachedHtml,
 } from "@/lib/blog-helpers";
 import NotionBlocks from "@/components/NotionBlocks.astro";
 import { getNotionColorToTailwindColor } from "@/utils/style-helpers";
@@ -72,16 +73,7 @@ if (!external) {
 // --- HTML Cache Handling ---
 let cachedHtml = "";
 if (!external && shouldUseCache) {
-	const htmlCacheFile = path.join(
-		BUILD_FOLDER_PATHS["blocksHtmlCache"],
-		`${post_full_preview.Slug}.html`,
-	);
-	try {
-		cachedHtml = await fs.readFile(htmlCacheFile, "utf-8");
-	} catch (e) {
-		// Cache file doesn't exist; fallback to fresh rendering.
-		cachedHtml = "";
-	}
+	cachedHtml = await loadCachedHtml(post_full_preview.Slug, shouldUseCache);
 }
 
 const postLink = resolvePostHref(post_full_preview);

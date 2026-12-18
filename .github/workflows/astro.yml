@@ -222,9 +222,9 @@ jobs:
       - name: Process constants-config if cache not hit
         if: steps.restore-constants-config.outputs.cache-hit != 'true'
         run: |
-          echo "Constants-config changed or cache miss (may be migrating from .json to .json5); trimming tmp (except .gitkeep) and deleting public/notion..."
+          echo "Constants-config changed or cache miss; trimming tmp (keeping .gitkeep and tweet-cache) and deleting public/notion..."
           # Insert any additional processing or cleanup commands as needed.
-          find tmp -mindepth 1 -not -name '.gitkeep' -exec rm -rf {} +
+          find tmp -mindepth 1 -maxdepth 1 -not -name '.gitkeep' -not -name 'tweet-cache' -exec rm -rf {} +
           rm -rf public/notion
 
       - name: Trim public and tmp files based on cache changes
@@ -232,14 +232,14 @@ jobs:
           CACHE_HIT: ${{ steps.npm-cache-restore.outputs.cache-hit }}
         run: |
           if [ -f ./old_package.json ]; then
-            # If lastBuildTimestamp has changed, delete everything in tmp except .gitkeep and remove public/notion
+            # Keep archived tweet responses when the Notion build timestamp changes.
             OLD_LAST_BUILD_STORE=$(jq -r '.cacheVersion.lastBuildTimestampStore' ./old_package.json)
             NEW_LAST_BUILD_STORE=$(jq -r '.cacheVersion.lastBuildTimestampStore' ./package.json)
             echo "Old lastBuildTimestampStore: $OLD_LAST_BUILD_STORE"
             echo "New lastBuildTimestampStore: $NEW_LAST_BUILD_STORE"
             if [ "$OLD_LAST_BUILD_STORE" != "$NEW_LAST_BUILD_STORE" ]; then
-              echo "lastBuildTimestampStore changed, trimming tmp (except .gitkeep) and deleting public/notion and src/assets/notion..."
-              find tmp -mindepth 1 -not -name '.gitkeep' -exec rm -rf {} +
+              echo "lastBuildTimestampStore changed, trimming tmp (keeping .gitkeep and tweet-cache) and deleting public/notion and src/assets/notion..."
+              find tmp -mindepth 1 -maxdepth 1 -not -name '.gitkeep' -not -name 'tweet-cache' -exec rm -rf {} +
               rm -rf public/notion
               rm -rf public/external-posts
               rm -rf public/custom-components
@@ -289,7 +289,7 @@ jobs:
             echo "old_package.json not found."
             if [ "$CACHE_HIT" != "true" ]; then
               echo "No cache hit for package-lock.json detected; trimming tmp and deleting public/notion and src/assets/notion..."
-              find tmp -mindepth 1 -not -name '.gitkeep' -exec rm -rf {} +
+              find tmp -mindepth 1 -maxdepth 1 -not -name '.gitkeep' -not -name 'tweet-cache' -exec rm -rf {} +
               rm -rf public/notion
               rm -rf src/assets/notion
             else

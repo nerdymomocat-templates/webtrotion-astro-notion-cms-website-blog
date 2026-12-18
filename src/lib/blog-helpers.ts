@@ -26,6 +26,7 @@ import { getBlock, getPostByPageId } from "../lib/notion/client";
 import superjson from "superjson";
 import { prepareBibliography } from "./citations";
 import { getAllRichTextLocations, joinPlainText } from "../utils/richtext-utils";
+import { hasRetryableTweetEmbeds } from "./tweet-embed-cache";
 
 const BASE_PATH = import.meta.env.BASE_URL;
 let downloadedImagesinSrc: Record<string, { default: ImageMetadata }> | null = null;
@@ -834,8 +835,13 @@ export async function loadCachedHtml(postSlug: string, shouldUseCache: boolean):
 	if (!shouldUseCache) return "";
 
 	const cacheFilePath = path.join(BUILD_FOLDER_PATHS["blocksHtmlCache"], `${postSlug}.html`);
+	return readCachedHtmlFile(cacheFilePath);
+}
+
+export async function readCachedHtmlFile(cacheFilePath: string): Promise<string> {
 	try {
-		return await fs.promises.readFile(cacheFilePath, "utf-8");
+		const html = await fs.promises.readFile(cacheFilePath, "utf-8");
+		return hasRetryableTweetEmbeds(html) ? "" : html;
 	} catch (e) {
 		return ""; // Fallback to rendering if cache read fails
 	}

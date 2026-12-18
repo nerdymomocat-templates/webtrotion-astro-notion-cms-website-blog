@@ -5,7 +5,7 @@ import { parseDocument } from "htmlparser2";
 import { DomUtils } from "htmlparser2";
 import { render } from "dom-serializer";
 import { getAllPosts, getAllPages } from "../lib/notion/client";
-import { getInterlinkedContentInPage } from "../lib/blog-helpers";
+import { getInterlinkedContentInPage, readCachedHtmlFile } from "../lib/blog-helpers";
 import { LAST_BUILD_TIME, HOME_PAGE_SLUG, BUILD_FOLDER_PATHS } from "../constants";
 
 const blocksHtmlCacher = (): AstroIntegration => {
@@ -80,16 +80,10 @@ const blocksHtmlCacher = (): AstroIntegration => {
 					let blocksNeedsUpdate = true;
 					let staticInterlinkedContentNeedsUpdate = true;
 					if (shouldUseCache) {
-						try {
-							await fs.access(blocksCacheFilePath);
-							// console.log(`Skipping blocks for ${slug} (no update and cache exists)`);
-							blocksNeedsUpdate = false;
-						} catch {}
-						try {
-							await fs.access(staticInterlinkedContentCacheFilePath);
-							// console.log(`Skipping static interlinked content for ${slug} (no update and cache exists)`);
-							staticInterlinkedContentNeedsUpdate = false;
-						} catch {}
+						blocksNeedsUpdate = !(await readCachedHtmlFile(blocksCacheFilePath));
+						staticInterlinkedContentNeedsUpdate = !(await readCachedHtmlFile(
+							staticInterlinkedContentCacheFilePath,
+						));
 					}
 
 					if (!blocksNeedsUpdate && !staticInterlinkedContentNeedsUpdate) continue;
