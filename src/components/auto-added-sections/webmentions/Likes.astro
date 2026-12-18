@@ -15,36 +15,34 @@ const likesToShow = likes
 	.slice(0, MAX_LIKES);
 ---
 
-{
-	!!likes.length && (
-		<div>
-			<p class="text-accent-2 mb-0">
-				<strong>{likes.length}</strong>
-				{likes.length > 1 ? " People" : " Person"} liked this
-			</p>
-			{!!likesToShow.length && (
-				<ul class="flex list-none flex-wrap overflow-hidden ps-2" role="list">
-					{likesToShow.map((like) => (
-						<li class="-ms-2">
-							<a
-								href={like.author?.url}
-								class="webmention-avatar relative inline-block hover:z-10 focus-visible:z-10"
-								target="_blank"
-								rel="noopener noreferrer"
-								title={like.author?.name}
-							>
-								<Image
-									class="my-0 inline-block h-12 w-12"
-									src={like.author!.photo}
-									alt={like.author!.name}
-									width={48}
-									height={48}
-								/>
-							</a>
-						</li>
-					))}
-				</ul>
-			)}
-		</div>
-	)
-}
+{!!likes.length && (
+	<div>
+		<p class="text-accent-2 mb-0">
+			<strong>{likes.length}</strong>
+			{likes.length > 1 ? " People" : " Person"} liked this
+		</p>
+		{!!likesToShow.length && (
+			<ul class="flex list-none flex-wrap overflow-hidden ps-2" role="list">
+				{likesToShow.map((like) => (
+					<li class="-ms-2">
+						<a
+							href={like.author?.url}
+							class="webmention-avatar relative inline-block hover:z-10 focus-visible:z-10"
+							target="_blank"
+							rel="noopener noreferrer"
+							title={like.author?.name}
+						>
+							<Image
+								class="my-0 inline-block h-12 w-12"
+								src={like.author!.photo}
+								alt={like.author!.name}
+								width={48}
+								height={48}
+							/>
+						</a>
+					</li>
+				))}
+			</ul>
+		)}
+	</div>
+)}

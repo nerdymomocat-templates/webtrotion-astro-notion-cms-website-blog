@@ -21,16 +21,14 @@ const textColorClass =
 	annotationColor && !isDefaultColor ? getNotionColorToTailwindColor(annotationColor) : null;
 ---
 
-{
-	annotationBackgroundVars && !isDefaultColor ? (
-		<span class={`${annotationBackgroundVars.className}`} style={annotationBackgroundVars.style}>
-			<slot />
-		</span>
-	) : textColorClass ? (
-		<span class={textColorClass}>
-			<slot />
-		</span>
-	) : (
+{annotationBackgroundVars && !isDefaultColor ? (
+	<span class={`${annotationBackgroundVars.className}`} style={annotationBackgroundVars.style}>
 		<slot />
-	)
-}
+	</span>
+) : textColorClass ? (
+	<span class={textColorClass}>
+		<slot />
+	</span>
+) : (
+	<slot />
+)}

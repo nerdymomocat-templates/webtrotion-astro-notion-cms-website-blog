@@ -233,103 +233,101 @@ const iframeStyle = iframeHeight
 const iframeLightboxId = `html-frame-lightbox-${block.Id}`;
 ---
 
-{
-	code_render ? (
-		<div
-			class:list={[
-				"code-rendered",
-				{ "code-rendered-aspect": iframeAspectRatio, "webtrotion-wide-breakout": isWide },
-			]}
-			id={setId ? block.Id : undefined}
-			style={iframeStyle}
-			data-html-frame
-		>
-			{ENABLE_LIGHTBOX && (
-				<a
-					href={`#${iframeLightboxId}`}
-					class="embedglightbox html-frame-lightbox-trigger no-rss"
-					data-type="inline"
-					data-glightbox="type: inline; width: 100vw; height: 100vh;"
-					aria-label="Open HTML artifact in lightbox"
-				>
-					<Icon name={"expand"} class="h-6 w-6" aria-hidden="true" />
-				</a>
-			)}
-			<iframe srcdoc={iframeSrcDoc} class="code-iframe" loading="lazy" title={plainTextCaption} />
-			{ENABLE_LIGHTBOX && (
-				<div class="hidden">
-					<div id={iframeLightboxId} class="html-frame-lightbox-content">
-						<iframe srcdoc={iframeSrcDoc} class="code-iframe" title={plainTextCaption} />
-					</div>
-				</div>
-			)}
-		</div>
-	) : code_inject ? (
-		<div
-			class:list={["code-injected", { "webtrotion-wide-breakout": isWide }]}
-			id={setId ? block.Id : undefined}
-		>
-			<Fragment set:html={htmlToInject} />
-			<Caption richTexts={codeBlock.Caption!} block={block} />
-		</div>
-	) : (
-		<div class="code group" id={setId ? block.Id : undefined}>
-			<div
-				class={language === "mermaid" ? "code-mermaid" : "code-scroll"}
-				{...(language !== "mermaid" && { "data-pagefind-ignore": "all" })}
+{code_render ? (
+	<div
+		class:list={[
+			"code-rendered",
+			{ "code-rendered-aspect": iframeAspectRatio, "webtrotion-wide-breakout": isWide },
+		]}
+		id={setId ? block.Id : undefined}
+		style={iframeStyle}
+		data-html-frame
+	>
+		{ENABLE_LIGHTBOX && (
+			<a
+				href={`#${iframeLightboxId}`}
+				class="embedglightbox html-frame-lightbox-trigger no-rss"
+				data-type="inline"
+				data-glightbox="type: inline; width: 100vw; height: 100vh;"
+				aria-label="Open HTML artifact in lightbox"
 			>
-				<div class="flex max-w-full">
-					<button class="copy" data-code={modifiedCode} aria-label="copy code">
-						<Icon
-							class="copy-icon-before h-6 w-6"
-							name={"clipboard-copy-code"}
-							aria-label="copy code"
-						/>
-						<Icon
-							class="copy-icon-done h-6 w-6"
-							name={"clipboard-copy-code-done"}
-							aria-label="copied code"
-						/>
-					</button>
+				<Icon name={"expand"} class="h-6 w-6" aria-hidden="true" />
+			</a>
+		)}
+		<iframe srcdoc={iframeSrcDoc} class="code-iframe" loading="lazy" title={plainTextCaption} />
+		{ENABLE_LIGHTBOX && (
+			<div class="hidden">
+				<div id={iframeLightboxId} class="html-frame-lightbox-content">
+					<iframe srcdoc={iframeSrcDoc} class="code-iframe" title={plainTextCaption} />
 				</div>
-				{language === "mermaid" ? (
-					<div
-						class="mermaid"
-						data-diagram-lightbox={ENABLE_LIGHTBOX ? "true" : undefined}
-						data-diagram-source={code}
-						data-diagram-search={diagram?.searchText || code}
-						data-pagefind-index-attrs="data-diagram-search"
-					>
-						{diagram ? (
-							<>
-								<div class="diagram-wide" set:html={diagram.wide.svg} />
-								{ENABLE_LIGHTBOX && (
-									<button
-										type="button"
-										class="diagram-expand no-rss"
-										aria-label="Open diagram in lightbox"
-										title="Open diagram in lightbox"
-										hidden
-									>
-										<Icon name="expand" aria-hidden="true" />
-									</button>
-								)}
-							</>
-						) : (
-							<>
-								<p class="diagram-error">{diagramError}</p>
-								<pre>{code}</pre>
-							</>
-						)}
-					</div>
-				) : (
-					highlightedCodeHtml && <Fragment set:html={highlightedCodeHtml} />
-				)}
 			</div>
-			<Caption richTexts={codeBlock.Caption!} block={block} />
+		)}
+	</div>
+) : code_inject ? (
+	<div
+		class:list={["code-injected", { "webtrotion-wide-breakout": isWide }]}
+		id={setId ? block.Id : undefined}
+	>
+		<Fragment set:html={htmlToInject} />
+		<Caption richTexts={codeBlock.Caption!} block={block} />
+	</div>
+) : (
+	<div class="code group" id={setId ? block.Id : undefined}>
+		<div
+			class={language === "mermaid" ? "code-mermaid" : "code-scroll"}
+			{...(language !== "mermaid" && { "data-pagefind-ignore": "all" })}
+		>
+			<div class="flex max-w-full">
+				<button class="copy" data-code={modifiedCode} aria-label="copy code">
+					<Icon
+						class="copy-icon-before h-6 w-6"
+						name={"clipboard-copy-code"}
+						aria-label="copy code"
+					/>
+					<Icon
+						class="copy-icon-done h-6 w-6"
+						name={"clipboard-copy-code-done"}
+						aria-label="copied code"
+					/>
+				</button>
+			</div>
+			{language === "mermaid" ? (
+				<div
+					class="mermaid"
+					data-diagram-lightbox={ENABLE_LIGHTBOX ? "true" : undefined}
+					data-diagram-source={code}
+					data-diagram-search={diagram?.searchText || code}
+					data-pagefind-index-attrs="data-diagram-search"
+				>
+					{diagram ? (
+						<>
+							<div class="diagram-wide" set:html={diagram.wide.svg} />
+							{ENABLE_LIGHTBOX && (
+								<button
+									type="button"
+									class="diagram-expand no-rss"
+									aria-label="Open diagram in lightbox"
+									title="Open diagram in lightbox"
+									hidden
+								>
+									<Icon name="expand" aria-hidden="true" />
+								</button>
+							)}
+						</>
+					) : (
+						<>
+							<p class="diagram-error">{diagramError}</p>
+							<pre>{code}</pre>
+						</>
+					)}
+				</div>
+			) : (
+				highlightedCodeHtml && <Fragment set:html={highlightedCodeHtml} />
+			)}
 		</div>
-	)
-}
+		<Caption richTexts={codeBlock.Caption!} block={block} />
+	</div>
+)}
 
 <script>
 	// Auto-fit rendered HTML iframes ([data-html-frame]) to their content height.

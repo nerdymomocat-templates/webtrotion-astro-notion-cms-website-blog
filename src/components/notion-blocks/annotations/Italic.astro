@@ -8,12 +8,10 @@ export interface Props {
 const { richText } = Astro.props;
 ---
 
-{
-	richText.Annotation.Italic ? (
-		<em class="font-italic">
-			<slot />
-		</em>
-	) : (
+{richText.Annotation.Italic ? (
+	<em class="font-italic">
 		<slot />
-	)
-}
+	</em>
+) : (
+	<slot />
+)}

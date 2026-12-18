@@ -37,33 +37,31 @@ const Img = (components?.MediaImg ?? MediaImg) as typeof MediaImg;
 	<div
 		class={`${styles.mediaWrapper}${length > 1 ? ` ${styles.grid2Columns}` : ""}${length === 3 ? ` ${styles.grid3}` : ""}${length > 4 ? ` ${styles.grid2x2}` : ""}`}
 	>
-		{
-			tweet.mediaDetails?.map((media: any) => (
-				<Fragment>
-					{media.type === "photo" ? (
-						<a
-							href={tweet.url}
-							class={`${styles.mediaContainer} ${styles.mediaLink}`}
-							target="_blank"
-							rel="noopener noreferrer"
-						>
-							<div class={styles.skeleton} style={getSkeletonStyle(media, length)} />
-							<Img
-								src={getMediaUrl(media, "small")}
-								alt={media.ext_alt_text || "Image"}
-								class={styles.image}
-								draggable
-								loading={getFirstImage() ? "eager" : "lazy"}
-							/>
-						</a>
-					) : (
-						<div class={styles.mediaContainer}>
-							<div class={styles.skeleton} style={getSkeletonStyle(media, length)} />
-							<TweetMediaVideo tweet={tweet} media={media} />
-						</div>
-					)}
-				</Fragment>
-			))
-		}
+		{tweet.mediaDetails?.map((media: any) => (
+			<Fragment>
+				{media.type === "photo" ? (
+					<a
+						href={tweet.url}
+						class={`${styles.mediaContainer} ${styles.mediaLink}`}
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						<div class={styles.skeleton} style={getSkeletonStyle(media, length)} />
+						<Img
+							src={getMediaUrl(media, "small")}
+							alt={media.ext_alt_text || "Image"}
+							class={styles.image}
+							draggable
+							loading={getFirstImage() ? "eager" : "lazy"}
+						/>
+					</a>
+				) : (
+					<div class={styles.mediaContainer}>
+						<div class={styles.skeleton} style={getSkeletonStyle(media, length)} />
+						<TweetMediaVideo tweet={tweet} media={media} />
+					</div>
+				)}
+			</Fragment>
+		))}
 	</div>
 </div>

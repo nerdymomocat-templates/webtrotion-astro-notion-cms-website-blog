@@ -18,29 +18,27 @@ const meta = {
 <PageLayout meta={meta}>
 	<h1 class="title text-accent-2 mb-6">Tags</h1>
 	<div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
-		{
-			allTags.map((tag) => (
-				<div class="flex items-center">
-					<a
-						class="inline-block"
-						href={getNavLink("/tags/" + slugify(tag.name) + "/")}
-						title={`View posts with the tag: ${tag.name}`}
-						aria-label={`View posts with the tag: ${tag.name}`}
-						data-astro-prefetch
+		{allTags.map((tag) => (
+			<div class="flex items-center">
+				<a
+					class="inline-block"
+					href={getNavLink("/tags/" + slugify(tag.name) + "/")}
+					title={`View posts with the tag: ${tag.name}`}
+					aria-label={`View posts with the tag: ${tag.name}`}
+					data-astro-prefetch
+				>
+					<span
+						class={`rounded-lg px-2 py-1 ${getNotionColorToTailwindColor(
+							tag.color + "-background",
+							true,
+						)} `}
 					>
-						<span
-							class={`rounded-lg px-2 py-1 ${getNotionColorToTailwindColor(
-								tag.color + "-background",
-								true,
-							)} `}
-						>
-							{tag.name}
-							<span class="count-badge">{tag.count}</span>
-						</span>
-					</a>
-					{tag.description && <TagDescPopover description={tag.description} />}
-				</div>
-			))
-		}
+						{tag.name}
+						<span class="count-badge">{tag.count}</span>
+					</span>
+				</a>
+				{tag.description && <TagDescPopover description={tag.description} />}
+			</div>
+		))}
 	</div>
 </PageLayout>

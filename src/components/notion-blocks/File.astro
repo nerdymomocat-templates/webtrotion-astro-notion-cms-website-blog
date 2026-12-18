@@ -22,45 +22,40 @@ const filename = decodeURIComponent(url.pathname.split("/").slice(-1)[0]!);
 ---
 
 <div class="file" id={setId ? block.Id : undefined}>
-	{
-		url && (
-			<div>
-				{file.Caption && file.Caption.length > 0 && file.Caption[0]!.Text!.Content
-					? file.Caption[0]!.Text!.Content
-					: filename}
-				{"  "}
-				<span class="notion-file-container">
+	{url && (
+		<div>
+			{file.Caption && file.Caption.length > 0 && file.Caption[0]!.Text!.Content
+				? file.Caption[0]!.Text!.Content
+				: filename}
+			{"  "}
+			<span class="notion-file-container">
+				<a
+					href={
+						file.External ? (url as unknown as { String: () => string }).String() : filePath(url)
+					}
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					<span class="notion-file-link">
+						Download <Icon name={"download"} class="inline h-4 w-4 align-sub" aria-hidden="true" />
+					</span>
+				</a>
+				{/* Conditional Preview for PDFs */}
+				{filename.endsWith(".pdf") && ENABLE_LIGHTBOX && (
 					<a
 						href={
 							file.External ? (url as unknown as { String: () => string }).String() : filePath(url)
 						}
-						target="_blank"
-						rel="noopener noreferrer"
+						class="fileglightbox hidden sm:inline"
+						type="application/pdf"
 					>
-						<span class="notion-file-link">
-							Download{" "}
-							<Icon name={"download"} class="inline h-4 w-4 align-sub" aria-hidden="true" />
+						<span class="notion-file-preview">
+							Preview{" "}
+							<Icon name={"preview-pdf"} class="inline h-4 w-4 align-sub" aria-hidden="true" />
 						</span>
 					</a>
-					{/* Conditional Preview for PDFs */}
-					{filename.endsWith(".pdf") && ENABLE_LIGHTBOX && (
-						<a
-							href={
-								file.External
-									? (url as unknown as { String: () => string }).String()
-									: filePath(url)
-							}
-							class="fileglightbox hidden sm:inline"
-							type="application/pdf"
-						>
-							<span class="notion-file-preview">
-								Preview{" "}
-								<Icon name={"preview-pdf"} class="inline h-4 w-4 align-sub" aria-hidden="true" />
-							</span>
-						</a>
-					)}
-				</span>
-			</div>
-		)
-	}
+				)}
+			</span>
+		</div>
+	)}
 </div>

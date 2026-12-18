@@ -47,9 +47,7 @@ let id = "id" + Math.random().toString(16).slice(2) + "---" + postId;
 			role="link"
 			tabindex="0"
 		>
-			<h3 class="notion-popover-title">
-				{popoverTitle}
-			</h3>
+			<h3 class="notion-popover-title">{popoverTitle}</h3>
 			{excerpt && <p>{excerpt}</p>}
 			<a href={linkedTo} data-popover-link class="notion-popover-link">
 				{linkText}

@@ -166,114 +166,112 @@ if (postFound && isExternalHtml) {
 }
 ---
 
-{
-	postFound && resetFirstImage() && setTrackCurrentPageId(post.PageId) && (
-		<PostLayout
-			post={post}
-			headings={headings}
-			shouldUseCache={shouldUseCache}
-			footnotesInPage={footnotesInPage}
-			showCopyMarkdownButton={MARKDOWN_EXPORT_ENABLED && !hasExternalDescriptor}
-			hasMarkdownAlternate={MARKDOWN_EXPORT_ENABLED && !hasExternalDescriptor}
+{postFound && resetFirstImage() && setTrackCurrentPageId(post.PageId) && (
+	<PostLayout
+		post={post}
+		headings={headings}
+		shouldUseCache={shouldUseCache}
+		footnotesInPage={footnotesInPage}
+		showCopyMarkdownButton={MARKDOWN_EXPORT_ENABLED && !hasExternalDescriptor}
+		hasMarkdownAlternate={MARKDOWN_EXPORT_ENABLED && !hasExternalDescriptor}
+	>
+		<div
+			class="post-body max-w-[708px] print:max-w-full"
+			data-html-type={shouldUseCache && cachedHtml ? "cached" : "new"}
 		>
-			<div
-				class="post-body max-w-[708px] print:max-w-full"
-				data-html-type={shouldUseCache && cachedHtml ? "cached" : "new"}
-			>
-				{isExternalHtml ? (
-					<>
-						{externalHtml ? (
-							<div class="external-html" set:html={externalHtml} />
-						) : (
-							<p class="text-sm text-red-500">
-								External HTML content is missing for this post. Check the configured repository.
-							</p>
-						)}
-						{CITATIONS?.["add-cite-this-post-section"] && <CiteThisPage post={post} />}
-						{adjustedFootnotesConfig?.["in-page-footnotes-settings"]?.enabled &&
-							adjustedFootnotesConfig?.["in-page-footnotes-settings"]?.[
-								"generate-footnotes-section"
-							] &&
-							footnotesInPage && <FootnotesSection footnotes={footnotesInPage} />}
-						{BIBTEX_CITATIONS_ENABLED &&
-							CITATIONS?.["extract-and-process-bibtex-citations"]?.[
-								"generate-bibliography-section"
-							] &&
-							citationsInPage &&
-							citationsInPage.length > 0 && <BibliographySection citations={citationsInPage} />}
-					</>
-				) : isExternalMarkdown ? (
-					<>
-						{externalHtml ? (
-							<div class="external-html" set:html={externalHtml} />
-						) : blocks ? (
-							<NotionBlocks blocks={blocks} />
-						) : (
-							<p class="text-sm text-red-500">
-								Markdown content is missing for this post. Check the configured repository.
-							</p>
-						)}
-						{!externalHtml && CITATIONS?.["add-cite-this-post-section"] && (
-							<CiteThisPage post={post} />
-						)}
-						{!externalHtml &&
-							adjustedFootnotesConfig?.["in-page-footnotes-settings"]?.enabled &&
-							adjustedFootnotesConfig?.["in-page-footnotes-settings"]?.[
-								"generate-footnotes-section"
-							] &&
-							footnotesInPage && <FootnotesSection footnotes={footnotesInPage} />}
-						{!externalHtml &&
-							BIBTEX_CITATIONS_ENABLED &&
-							CITATIONS?.["extract-and-process-bibtex-citations"]?.[
-								"generate-bibliography-section"
-							] &&
-							citationsInPage &&
-							citationsInPage.length > 0 && <BibliographySection citations={citationsInPage} />}
-					</>
-				) : isExternalMdx ? (
-					<>
-						{MdxComponent ? (
-							<div class="mdx-notion">
-								<MdxComponent components={mdxComponents} />
-							</div>
-						) : (
-							<p class="text-sm text-red-500">
-								MDX content is missing for this post. Check the configured repository.
-							</p>
-						)}
-						{CITATIONS?.["add-cite-this-post-section"] && <CiteThisPage post={post} />}
-						{adjustedFootnotesConfig?.["in-page-footnotes-settings"]?.enabled &&
-							adjustedFootnotesConfig?.["in-page-footnotes-settings"]?.[
-								"generate-footnotes-section"
-							] &&
-							footnotesInPage && <FootnotesSection footnotes={footnotesInPage} />}
-						{BIBTEX_CITATIONS_ENABLED &&
-							CITATIONS?.["extract-and-process-bibtex-citations"]?.[
-								"generate-bibliography-section"
-							] &&
-							citationsInPage &&
-							citationsInPage.length > 0 && <BibliographySection citations={citationsInPage} />}
-					</>
-				) : shouldUseCache && cachedHtml ? (
-					<div set:html={cachedHtml} />
-				) : (
-					<>
-						{blocks && <NotionBlocks blocks={blocks} />}
-						{CITATIONS?.["add-cite-this-post-section"] && <CiteThisPage post={post} />}
-						{adjustedFootnotesConfig?.["in-page-footnotes-settings"]?.enabled &&
-							adjustedFootnotesConfig?.["in-page-footnotes-settings"]?.[
-								"generate-footnotes-section"
-							] &&
-							footnotesInPage && <FootnotesSection footnotes={footnotesInPage} />}
-						{BIBTEX_CITATIONS_ENABLED &&
-							CITATIONS?.["extract-and-process-bibtex-citations"]?.[
-								"generate-bibliography-section"
-							] &&
-							citationsInPage &&
-							citationsInPage.length > 0 && <BibliographySection citations={citationsInPage} />}
-					</>
-				)}
-			</div>
-		</PostLayout>
-	)
-}
+			{isExternalHtml ? (
+				<>
+					{externalHtml ? (
+						<div class="external-html" set:html={externalHtml} />
+					) : (
+						<p class="text-sm text-red-500">
+							External HTML content is missing for this post. Check the configured repository.
+						</p>
+					)}
+					{CITATIONS?.["add-cite-this-post-section"] && <CiteThisPage post={post} />}
+					{adjustedFootnotesConfig?.["in-page-footnotes-settings"]?.enabled &&
+						adjustedFootnotesConfig?.["in-page-footnotes-settings"]?.[
+							"generate-footnotes-section"
+						] &&
+						footnotesInPage && <FootnotesSection footnotes={footnotesInPage} />}
+					{BIBTEX_CITATIONS_ENABLED &&
+						CITATIONS?.["extract-and-process-bibtex-citations"]?.[
+							"generate-bibliography-section"
+						] &&
+						citationsInPage &&
+						citationsInPage.length > 0 && <BibliographySection citations={citationsInPage} />}
+				</>
+			) : isExternalMarkdown ? (
+				<>
+					{externalHtml ? (
+						<div class="external-html" set:html={externalHtml} />
+					) : blocks ? (
+						<NotionBlocks blocks={blocks} />
+					) : (
+						<p class="text-sm text-red-500">
+							Markdown content is missing for this post. Check the configured repository.
+						</p>
+					)}
+					{!externalHtml && CITATIONS?.["add-cite-this-post-section"] && (
+						<CiteThisPage post={post} />
+					)}
+					{!externalHtml &&
+						adjustedFootnotesConfig?.["in-page-footnotes-settings"]?.enabled &&
+						adjustedFootnotesConfig?.["in-page-footnotes-settings"]?.[
+							"generate-footnotes-section"
+						] &&
+						footnotesInPage && <FootnotesSection footnotes={footnotesInPage} />}
+					{!externalHtml &&
+						BIBTEX_CITATIONS_ENABLED &&
+						CITATIONS?.["extract-and-process-bibtex-citations"]?.[
+							"generate-bibliography-section"
+						] &&
+						citationsInPage &&
+						citationsInPage.length > 0 && <BibliographySection citations={citationsInPage} />}
+				</>
+			) : isExternalMdx ? (
+				<>
+					{MdxComponent ? (
+						<div class="mdx-notion">
+							<MdxComponent components={mdxComponents} />
+						</div>
+					) : (
+						<p class="text-sm text-red-500">
+							MDX content is missing for this post. Check the configured repository.
+						</p>
+					)}
+					{CITATIONS?.["add-cite-this-post-section"] && <CiteThisPage post={post} />}
+					{adjustedFootnotesConfig?.["in-page-footnotes-settings"]?.enabled &&
+						adjustedFootnotesConfig?.["in-page-footnotes-settings"]?.[
+							"generate-footnotes-section"
+						] &&
+						footnotesInPage && <FootnotesSection footnotes={footnotesInPage} />}
+					{BIBTEX_CITATIONS_ENABLED &&
+						CITATIONS?.["extract-and-process-bibtex-citations"]?.[
+							"generate-bibliography-section"
+						] &&
+						citationsInPage &&
+						citationsInPage.length > 0 && <BibliographySection citations={citationsInPage} />}
+				</>
+			) : shouldUseCache && cachedHtml ? (
+				<div set:html={cachedHtml} />
+			) : (
+				<>
+					{blocks && <NotionBlocks blocks={blocks} />}
+					{CITATIONS?.["add-cite-this-post-section"] && <CiteThisPage post={post} />}
+					{adjustedFootnotesConfig?.["in-page-footnotes-settings"]?.enabled &&
+						adjustedFootnotesConfig?.["in-page-footnotes-settings"]?.[
+							"generate-footnotes-section"
+						] &&
+						footnotesInPage && <FootnotesSection footnotes={footnotesInPage} />}
+					{BIBTEX_CITATIONS_ENABLED &&
+						CITATIONS?.["extract-and-process-bibtex-citations"]?.[
+							"generate-bibliography-section"
+						] &&
+						citationsInPage &&
+						citationsInPage.length > 0 && <BibliographySection citations={citationsInPage} />}
+				</>
+			)}
+		</div>
+	</PostLayout>
+)}

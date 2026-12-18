@@ -12,22 +12,20 @@ const { user, link, size = "medium" } = Astro.props;
 const src = user.avatar;
 ---
 
-{
-	link ? (
-		<a
-			class:list={["bsky-avatar", size]}
-			href={`https://bsky.app/profile/${user?.handle}`}
-			target="_blank"
-			rel="noopener noreferrer nofollow"
-		>
-			{src && <img src={src} alt={user.displayName ?? user.handle} loading="lazy" />}
-		</a>
-	) : (
-		<div class:list={["avatar", size]}>
-			{src && <img src={src} alt={user.displayName ?? user.handle} loading="lazy" />}
-		</div>
-	)
-}
+{link ? (
+	<a
+		class:list={["bsky-avatar", size]}
+		href={`https://bsky.app/profile/${user?.handle}`}
+		target="_blank"
+		rel="noopener noreferrer nofollow"
+	>
+		{src && <img src={src} alt={user.displayName ?? user.handle} loading="lazy" />}
+	</a>
+) : (
+	<div class:list={["avatar", size]}>
+		{src && <img src={src} alt={user.displayName ?? user.handle} loading="lazy" />}
+	</div>
+)}
 <style>
 	.bsky-avatar {
 		border-radius: var(--bluesky-radius-full);

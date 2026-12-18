@@ -241,9 +241,7 @@ export function renderDiagram(
 		if (group.attribs.class === "pele-slice-labels") {
 			if (theme.hasAuthoredPieText) continue;
 			const slices = DomUtils.findAll((el) => el.attribs.class === "pele-slice", root.children);
-			const labels = group.children.filter(
-				(el): el is Element => isTag(el) && el.name === "text",
-			);
+			const labels = group.children.filter((el): el is Element => isTag(el) && el.name === "text");
 			for (const [index, label] of labels.entries()) {
 				const foreground = seriesText(slices[index]?.attribs.fill || "");
 				if (foreground) label.attribs.fill = foreground;

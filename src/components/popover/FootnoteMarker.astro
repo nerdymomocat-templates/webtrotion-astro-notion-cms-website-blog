@@ -39,71 +39,69 @@ const displaySymbol =
 ---
 
 {/* If no footnote content found, render as muted text (broken reference) */}
-{
-	!footnote ? (
-		<span class="footnote-marker-broken text-textColor/70" title="Footnote content not found">
-			{richText.PlainText}
-		</span>
-	) : (
-		<>
-			{/* Render footnote marker with appropriate attributes for popover or margin mode */}
-			{isMarginMode ? (
-				<span class="footnote-marker-underline">
-					<span
-						data-margin-note={uniqueId}
-						data-popover-target={`popover-description-${uniqueId}`}
-						data-popover-placement="bottom-end"
-						class="footnote-marker-ref"
-						aria-label="Show information for the linked content"
-					>
-						{displaySymbol}
-					</span>
-				</span>
-			) : (
-				<span class="footnote-marker-underline">
-					<span
-						data-popover-target={`popover-description-${uniqueId}`}
-						data-popover-placement="bottom-end"
-						class="footnote-marker-ref"
-						aria-label="Show information for the linked content"
-					>
-						{displaySymbol}
-					</span>
-				</span>
-			)}
-
-			{/* Template for popover content */}
-			<template id={`template-popover-description-${uniqueId}`}>
-				<div
-					data-popover
-					id={`popover-description-${uniqueId}`}
-					role="tooltip"
-					class="popoverEl notion-popover hidden"
+{!footnote ? (
+	<span class="footnote-marker-broken text-textColor/70" title="Footnote content not found">
+		{richText.PlainText}
+	</span>
+) : (
+	<>
+		{/* Render footnote marker with appropriate attributes for popover or margin mode */}
+		{isMarginMode ? (
+			<span class="footnote-marker-underline">
+				<span
+					data-margin-note={uniqueId}
+					data-popover-target={`popover-description-${uniqueId}`}
+					data-popover-placement="bottom-end"
+					class="footnote-marker-ref"
+					aria-label="Show information for the linked content"
 				>
-					<div class="space-y-2 p-3">
-						<FootnoteContent
-							content={footnote.Content}
-							sourceBlockId={block.Id}
-							sourceBlock={block}
-						/>
-						<span data-popover-link>{""}</span>
-					</div>
+					{displaySymbol}
+				</span>
+			</span>
+		) : (
+			<span class="footnote-marker-underline">
+				<span
+					data-popover-target={`popover-description-${uniqueId}`}
+					data-popover-placement="bottom-end"
+					class="footnote-marker-ref"
+					aria-label="Show information for the linked content"
+				>
+					{displaySymbol}
+				</span>
+			</span>
+		)}
+
+		{/* Template for popover content */}
+		<template id={`template-popover-description-${uniqueId}`}>
+			<div
+				data-popover
+				id={`popover-description-${uniqueId}`}
+				role="tooltip"
+				class="popoverEl notion-popover hidden"
+			>
+				<div class="space-y-2 p-3">
+					<FootnoteContent
+						content={footnote.Content}
+						sourceBlockId={block.Id}
+						sourceBlock={block}
+					/>
+					<span data-popover-link>{""}</span>
+				</div>
+			</div>
+		</template>
+
+		{/* Template for margin notes content (same structure, used by margin notes script) */}
+		{isMarginMode && (
+			<template id={`template-margin-${uniqueId}`}>
+				<div class="text-sm!">
+					<span class="text-quote align-super font-mono text-xs!">{displaySymbol}</span>{" "}
+					<FootnoteContent
+						content={footnote.Content}
+						sourceBlockId={block.Id}
+						sourceBlock={block}
+					/>
 				</div>
 			</template>
-
-			{/* Template for margin notes content (same structure, used by margin notes script) */}
-			{isMarginMode && (
-				<template id={`template-margin-${uniqueId}`}>
-					<div class="text-sm!">
-						<span class="text-quote align-super font-mono text-xs!">{displaySymbol}</span>{" "}
-						<FootnoteContent
-							content={footnote.Content}
-							sourceBlockId={block.Id}
-							sourceBlock={block}
-						/>
-					</div>
-				</template>
-			)}
-		</>
-	)
-}
+		)}
+	</>
+)}

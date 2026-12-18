@@ -9,12 +9,10 @@ export interface Props {
 const { richText } = Astro.props;
 ---
 
-{
-	richText.Annotation.Bold ? (
-		<strong class="font-semibold">
-			<slot />
-		</strong>
-	) : (
+{richText.Annotation.Bold ? (
+	<strong class="font-semibold">
 		<slot />
-	)
-}
+	</strong>
+) : (
+	<slot />
+)}

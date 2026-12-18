@@ -110,45 +110,39 @@ const useGiscus =
 {useGiscus && <link rel="preconnect" href="https://giscus.app" crossorigin />}
 
 {/* Astro Fonts - served locally from your domain */}
-{
-	THEME?.["fontfamily-google-fonts"] && (
-		<>
-			{(THEME["fontfamily-google-fonts"]["sans-font-name"] ||
-				THEME["fontfamily-google-fonts"]["mono-font-name"]) && (
-				<Font
-					cssVariable="--font-sans"
-					preload={[
-						{ weight: 400, style: "normal" },
-						{ weight: 600, style: "normal" },
-						{ weight: 700, style: "normal" },
-					]}
-				/>
-			)}
-			{THEME["fontfamily-google-fonts"]["mono-font-name"] && (
-				<Font cssVariable="--font-mono" preload={[{ weight: 400, style: "normal" }]} />
-			)}
-		</>
-	)
-}
-{
-	ENABLE_LIGHTBOX && (
-		<link
-			rel="stylesheet"
-			href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css"
-			media="print"
-			onload="this.media='all'"
-		/>
-	)
-}
+{THEME?.["fontfamily-google-fonts"] && (
+	<>
+		{(THEME["fontfamily-google-fonts"]["sans-font-name"] ||
+			THEME["fontfamily-google-fonts"]["mono-font-name"]) && (
+			<Font
+				cssVariable="--font-sans"
+				preload={[
+					{ weight: 400, style: "normal" },
+					{ weight: 600, style: "normal" },
+					{ weight: 700, style: "normal" },
+				]}
+			/>
+		)}
+		{THEME["fontfamily-google-fonts"]["mono-font-name"] && (
+			<Font cssVariable="--font-mono" preload={[{ weight: 400, style: "normal" }]} />
+		)}
+	</>
+)}
+{ENABLE_LIGHTBOX && (
+	<link
+		rel="stylesheet"
+		href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css"
+		media="print"
+		onload="this.media='all'"
+	/>
+)}
 <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 <title>{siteTitle}</title>
 
 {/* Icons / Favicon */}
 <link rel="icon" href={faviconLink} sizes="any" />
 <link rel="canonical" href={canonicalURL} />
-{hasMarkdownAlternate && (
-	<link rel="alternate" type="text/markdown" href={markdownAlternateUrl} />
-)}
+{hasMarkdownAlternate && <link rel="alternate" type="text/markdown" href={markdownAlternateUrl} />}
 
 {/* Primary Meta Tags */}
 <meta name="title" content={siteTitle} />
@@ -165,35 +159,29 @@ const useGiscus =
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:site_name" content={siteInfo.title} />
 <meta property="og:locale" content={siteInfo.ogLocale} />
-{
-	ogImage && (
-		<>
-			<meta property="og:image" content={socialImageURL} />
-			<meta property="og:image:width" content="1200" />
-			<meta property="og:image:height" content="630" />
-		</>
-	)
-}
+{ogImage && (
+	<>
+		<meta property="og:image" content={socialImageURL} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+	</>
+)}
 
-{
-	articleDate && (
-		<>
-			<meta property="article:author" content={metaAuthor} />
-			<meta property="article:published_time" content={articleDate} />
-		</>
-	)
-}
+{articleDate && (
+	<>
+		<meta property="article:author" content={metaAuthor} />
+		<meta property="article:published_time" content={articleDate} />
+	</>
+)}
 
 {/* Twitter */}
 <meta property="twitter:card" content="summary_large_image" />
 <meta property="twitter:url" content={canonicalURL} />
 <meta property="twitter:title" content={title} />
 <meta property="twitter:description" content={description} />
-{
-	GOOGLE_SEARCH_CONSOLE_META_TAG && (
-		<meta name="google-site-verification" content={GOOGLE_SEARCH_CONSOLE_META_TAG} />
-	)
-}
+{GOOGLE_SEARCH_CONSOLE_META_TAG && (
+	<meta name="google-site-verification" content={GOOGLE_SEARCH_CONSOLE_META_TAG} />
+)}
 {ogImage && <meta property="twitter:image" content={socialImageURL} />}
 
 {/* Sitemap */}
@@ -218,54 +206,47 @@ const useGiscus =
 />
 
 {/* Webmentions */}
-{
-	siteInfo.webmentions && Object.keys(siteInfo.webmentions).length > 0 && (
-		<>
-			<link rel="webmention" href={siteInfo.webmentions.link} />
-			{siteInfo.webmentions.pingback && (
-				<link rel="pingback" href={siteInfo.webmentions.pingback} />
-			)}
-		</>
-	)
-}
+{siteInfo.webmentions && Object.keys(siteInfo.webmentions).length > 0 && (
+	<>
+		<link rel="webmention" href={siteInfo.webmentions.link} />
+		{siteInfo.webmentions.pingback && <link rel="pingback" href={siteInfo.webmentions.pingback} />}
+	</>
+)}
 <script
 	is:inline
 	src="https://cdnjs.cloudflare.com/ajax/libs/lazysizes/5.3.2/lazysizes.min.js"
 	crossorigin="anonymous"
-	async=""></script>
+	async=""
+></script>
 
-{
-	publicGaTrackingId && (
-		<>
-			<script
-				is:inline
-				type="text/partytown"
-				src={`https://www.googletagmanager.com/gtag/js?id=${publicGaTrackingId}`}
-				defer
-			/>
-			<script is:inline type="text/partytown" define:vars={{ publicGaTrackingId }} defer>
-				window.dataLayer = window.dataLayer || [];
-				function gtag() {
-					dataLayer.push(arguments);
-				}
-				gtag("js", new Date());
-				gtag("config", publicGaTrackingId);
-			</script>
-		</>
-	)
-}
-{
-	setUmami && (
+{publicGaTrackingId && (
+	<>
 		<script
 			is:inline
 			type="text/partytown"
-			data-astro-rerun
-			src={umamiSrc}
-			data-website-id={umamiDataWebsiteId}
+			src={`https://www.googletagmanager.com/gtag/js?id=${publicGaTrackingId}`}
 			defer
 		/>
-	)
-}
+		<script is:inline type="text/partytown" define:vars={{ publicGaTrackingId }} defer>
+			window.dataLayer = window.dataLayer || [];
+			function gtag() {
+				dataLayer.push(arguments);
+			}
+			gtag("js", new Date());
+			gtag("config", publicGaTrackingId);
+		</script>
+	</>
+)}
+{setUmami && (
+	<script
+		is:inline
+		type="text/partytown"
+		data-astro-rerun
+		src={umamiSrc}
+		data-website-id={umamiDataWebsiteId}
+		defer
+	/>
+)}
 <style>
 	@view-transition {
 		navigation: auto;

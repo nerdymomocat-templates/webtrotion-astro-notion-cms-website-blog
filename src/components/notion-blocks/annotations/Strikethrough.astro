@@ -8,12 +8,10 @@ export interface Props {
 const { richText } = Astro.props;
 ---
 
-{
-	richText.Annotation.Strikethrough ? (
-		<span class="annotation-strikethrough">
-			<slot />
-		</span>
-	) : (
+{richText.Annotation.Strikethrough ? (
+	<span class="annotation-strikethrough">
 		<slot />
-	)
-}
+	</span>
+) : (
+	<slot />
+)}

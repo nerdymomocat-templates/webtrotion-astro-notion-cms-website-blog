@@ -30,10 +30,8 @@ if (verified) {
 }
 ---
 
-{
-	verified ? (
-		<div class={`${className || ""} ${iconClassName || ""}`}>
-			<Icon />
-		</div>
-	) : null
-}
+{verified ? (
+	<div class={`${className || ""} ${iconClassName || ""}`}>
+		<Icon />
+	</div>
+) : null}

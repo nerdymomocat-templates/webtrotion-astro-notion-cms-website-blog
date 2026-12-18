@@ -11,17 +11,15 @@ const { url } = Astro.props;
 
 <div class="aspect-ratio-4-3 relative w-full">
 	<!-- Icon for triggering lightbox, positioned at the bottom right corner -->
-	{
-		ENABLE_LIGHTBOX && (
-			<a
-				href={url.toString()}
-				class="embedglightbox media-expand-icon top-4 right-4"
-				aria-label="Click to expand"
-			>
-				<Icon name={"expand"} class="inline h-6 w-6" aria-hidden="true" />
-			</a>
-		)
-	}
+	{ENABLE_LIGHTBOX && (
+		<a
+			href={url.toString()}
+			class="embedglightbox media-expand-icon top-4 right-4"
+			aria-label="Click to expand"
+		>
+			<Icon name={"expand"} class="inline h-6 w-6" aria-hidden="true" />
+		</a>
+	)}
 
 	<iframe
 		data-src={url.toString()}

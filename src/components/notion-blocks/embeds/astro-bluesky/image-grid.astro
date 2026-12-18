@@ -11,13 +11,11 @@ const { images } = Astro.props;
 
 <div class="bsky-image-grid-container">
 	<div class:list={["bsky-image-grid", `bsky-image-grid--${images.length}`]}>
-		{
-			images.map((image) => (
-				<div class="bsky-image-grid-item">
-					<img src={image.thumb} alt={image.alt || ""} loading="lazy" decoding="async" />
-				</div>
-			))
-		}
+		{images.map((image) => (
+			<div class="bsky-image-grid-item">
+				<img src={image.thumb} alt={image.alt || ""} loading="lazy" decoding="async" />
+			</div>
+		))}
 	</div>
 </div>
 

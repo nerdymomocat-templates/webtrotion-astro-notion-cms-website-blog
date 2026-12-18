@@ -26,42 +26,40 @@ const meta = {
 <PageLayout meta={meta}>
 	<h1 class="title text-accent-2 mb-6">Authors</h1>
 	<div class="grid grid-cols-2 place-items-center-safe gap-4 sm:grid-cols-4">
-		{
-			allAuthors.map((author) => {
-				// Use default photo ONLY if author name matches the site's author
-				const isSiteAuthor = author.name === siteInfo.author;
-				const authorPhoto =
-					author.photo || (isSiteAuthor ? AUTHORS_CONFIG.siteAuthorPhoto : undefined);
-				return (
-					<div class="flex items-center">
-						<a
-							class="inline-block"
-							href={getNavLink("/authors/" + slugify(author.name) + "/")}
-							title={`View posts by ${author.name}`}
-							aria-label={`View posts by ${author.name}`}
-							data-astro-prefetch
+		{allAuthors.map((author) => {
+			// Use default photo ONLY if author name matches the site's author
+			const isSiteAuthor = author.name === siteInfo.author;
+			const authorPhoto =
+				author.photo || (isSiteAuthor ? AUTHORS_CONFIG.siteAuthorPhoto : undefined);
+			return (
+				<div class="flex items-center">
+					<a
+						class="inline-block"
+						href={getNavLink("/authors/" + slugify(author.name) + "/")}
+						title={`View posts by ${author.name}`}
+						aria-label={`View posts by ${author.name}`}
+						data-astro-prefetch
+					>
+						<span
+							class={`flex items-center gap-2 rounded-lg px-2 py-1 ${getNotionColorToTailwindColor(
+								author.color + "-background",
+								true,
+							)} `}
 						>
-							<span
-								class={`flex items-center gap-2 rounded-lg px-2 py-1 ${getNotionColorToTailwindColor(
-									author.color + "-background",
-									true,
-								)} `}
-							>
-								{authorPhoto && (
-									<img
-										src={authorPhoto}
-										alt={`${author.name}'s avatar`}
-										class="h-5 w-5 rounded-full object-cover"
-										loading="lazy"
-									/>
-								)}
-								{author.name}
-								<span class="count-badge">{author.count}</span>
-							</span>
-						</a>
-					</div>
-				);
-			})
-		}
+							{authorPhoto && (
+								<img
+									src={authorPhoto}
+									alt={`${author.name}'s avatar`}
+									class="h-5 w-5 rounded-full object-cover"
+									loading="lazy"
+								/>
+							)}
+							{author.name}
+							<span class="count-badge">{author.count}</span>
+						</span>
+					</a>
+				</div>
+			);
+		})}
 	</div>
 </PageLayout>

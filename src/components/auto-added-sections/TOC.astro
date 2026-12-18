@@ -14,13 +14,15 @@ const toc = generateToc(headings);
 
 <aside class="toc-container no-rss group">
 	<div class="visual-container">
-		{toc.map((heading) => <TOCHeading heading={heading} visualOnly={true} />)}
+		{toc.map((heading) => (
+			<TOCHeading heading={heading} visualOnly={true} />
+		))}
 	</div>
-	<div
-		class="toc-content invisible translate-x-4 opacity-0 group-hover:visible group-hover:translate-x-0 group-hover:opacity-100"
-	>
+	<div class="toc-content invisible translate-x-4 opacity-0 group-hover:visible group-hover:translate-x-0 group-hover:opacity-100">
 		<ul class="mt-2 text-sm">
-			{toc.map((heading) => <TOCHeading heading={heading} />)}
+			{toc.map((heading) => (
+				<TOCHeading heading={heading} />
+			))}
 		</ul>
 	</div>
 </aside>

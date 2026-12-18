@@ -10,33 +10,31 @@ interface Props {
 const { prevUrl, nextUrl } = Astro.props;
 ---
 
-{
-	(prevUrl || nextUrl) && (
-		<nav class="pagination-nav">
-			{prevUrl && (
-				<a class="prev-link inline-flex items-center gap-1" href={prevUrl.url} data-astro-prefetch>
-					{prevUrl.srLabel && <span class="sr-only">{prevUrl.srLabel}</span>}
-					<Icon
-						class="pagination-prev-icon h-5 w-5"
-						name={"before"}
-						aria-hidden="true"
-						focusable="false"
-					/>
-					{prevUrl.text ? prevUrl.text : "Previous"}
-				</a>
-			)}
-			{nextUrl && (
-				<a class="next-link inline-flex items-center gap-1" href={nextUrl.url} data-astro-prefetch>
-					{nextUrl.srLabel && <span class="sr-only">{nextUrl.srLabel}</span>}
-					{nextUrl.text ? nextUrl.text : "Next"}
-					<Icon
-						class="pagination-next-icon h-5 w-5"
-						name={"next"}
-						aria-hidden="true"
-						focusable="false"
-					/>
-				</a>
-			)}
-		</nav>
-	)
-}
+{(prevUrl || nextUrl) && (
+	<nav class="pagination-nav">
+		{prevUrl && (
+			<a class="prev-link inline-flex items-center gap-1" href={prevUrl.url} data-astro-prefetch>
+				{prevUrl.srLabel && <span class="sr-only">{prevUrl.srLabel}</span>}
+				<Icon
+					class="pagination-prev-icon h-5 w-5"
+					name={"before"}
+					aria-hidden="true"
+					focusable="false"
+				/>
+				{prevUrl.text ? prevUrl.text : "Previous"}
+			</a>
+		)}
+		{nextUrl && (
+			<a class="next-link inline-flex items-center gap-1" href={nextUrl.url} data-astro-prefetch>
+				{nextUrl.srLabel && <span class="sr-only">{nextUrl.srLabel}</span>}
+				{nextUrl.text ? nextUrl.text : "Next"}
+				<Icon
+					class="pagination-next-icon h-5 w-5"
+					name={"next"}
+					aria-hidden="true"
+					focusable="false"
+				/>
+			</a>
+		)}
+	</nav>
+)}

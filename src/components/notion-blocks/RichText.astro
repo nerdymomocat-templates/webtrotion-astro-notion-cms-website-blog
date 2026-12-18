@@ -24,73 +24,71 @@ export interface Props {
 const { richText, blockID, block } = Astro.props;
 ---
 
-{
-	richText.IsFootnoteMarker && block ? (
-		<FootnoteMarker richText={richText} block={block} />
-	) : richText.IsCitationMarker && richText.CitationRef && block && blockID ? (
-		<CitationMarker richText={richText} blockID={blockID} block={block} />
-	) : (
-		<Anchor richText={richText} {...(blockID ? { blockID } : {})}>
-			{
-				<Code richText={richText}>
-					{
-						<Color richText={richText}>
-							{
-								<Underline richText={richText}>
-									{
-										<Strikethrough richText={richText}>
-											{
-												<Italic richText={richText}>
-													{
-														<Bold richText={richText}>
-															{richText.Text &&
-																richText.Text.Content.split("\n").map(
-																	(content: string, i: number) => {
-																		if (i === 0) {
-																			return content;
-																		}
-																		return (
-																			<>
-																				<br />
-																				{content}
-																			</>
-																		);
-																	},
-																)}
-															{richText.Equation && (
-																<span
-																	set:html={katex.renderToString(richText.Equation.Expression, {
-																		throwOnError: false,
-																	})}
-																/>
+{richText.IsFootnoteMarker && block ? (
+	<FootnoteMarker richText={richText} block={block} />
+) : richText.IsCitationMarker && richText.CitationRef && block && blockID ? (
+	<CitationMarker richText={richText} blockID={blockID} block={block} />
+) : (
+	<Anchor richText={richText} {...(blockID ? { blockID } : {})}>
+		{
+			<Code richText={richText}>
+				{
+					<Color richText={richText}>
+						{
+							<Underline richText={richText}>
+								{
+									<Strikethrough richText={richText}>
+										{
+											<Italic richText={richText}>
+												{
+													<Bold richText={richText}>
+														{richText.Text &&
+															richText.Text.Content.split("\n").map(
+																(content: string, i: number) => {
+																	if (i === 0) {
+																		return content;
+																	}
+																	return (
+																		<>
+																			<br />
+																			{content}
+																		</>
+																	);
+																},
 															)}
-															{richText.Mention && richText.Mention.Page && (
-																<MentionPage
-																	pageId={richText.Mention.Page.PageId}
-																	blockId={richText.Mention.Page.BlockId}
-																/>
-															)}
-															{richText.Mention && richText.Mention.DateStr && (
-																<MentionDate mention_date={richText.Mention.DateStr} />
-															)}
-															{richText.Mention && richText.Mention.LinkMention && (
-																<MentionLink mention={richText.Mention} />
-															)}
-															{richText.Mention && richText.Mention.CustomEmoji && (
-																<MentionCustomEmoji mention={richText.Mention} />
-															)}
-														</Bold>
-													}
-												</Italic>
-											}
-										</Strikethrough>
-									}
-								</Underline>
-							}
-						</Color>
-					}
-				</Code>
-			}
-		</Anchor>
-	)
-}
+														{richText.Equation && (
+															<span
+																set:html={katex.renderToString(richText.Equation.Expression, {
+																	throwOnError: false,
+																})}
+															/>
+														)}
+														{richText.Mention && richText.Mention.Page && (
+															<MentionPage
+																pageId={richText.Mention.Page.PageId}
+																blockId={richText.Mention.Page.BlockId}
+															/>
+														)}
+														{richText.Mention && richText.Mention.DateStr && (
+															<MentionDate mention_date={richText.Mention.DateStr} />
+														)}
+														{richText.Mention && richText.Mention.LinkMention && (
+															<MentionLink mention={richText.Mention} />
+														)}
+														{richText.Mention && richText.Mention.CustomEmoji && (
+															<MentionCustomEmoji mention={richText.Mention} />
+														)}
+													</Bold>
+												}
+											</Italic>
+										}
+									</Strikethrough>
+								}
+							</Underline>
+						}
+					</Color>
+				}
+			</Code>
+		}
+	</Anchor>
+)}

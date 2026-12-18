@@ -27,34 +27,32 @@ if (linkedTo && (linkedTo.includes(footnotePattern + "/") || linkedTo.endsWith(f
 }
 ---
 
-{
-	isFootnote ? (
-		<span class="text-link decoration-accent-2/40 underline decoration-dotted underline-offset-2">
-			<span
-				data-popover-target={`popover-description-${id}`}
-				data-popover-placement="bottom-end"
-				class={`cursor-pointer`}
-				aria-label="Show information for the linked content"
-			>
-				{popoverSpanText ? popoverSpanText : <slot />}
-			</span>
-		</span>
-	) : (
+{isFootnote ? (
+	<span class="text-link decoration-accent-2/40 underline decoration-dotted underline-offset-2">
 		<span
-			class={`text-link ${isInterlinkedBack ? "hover:decoration-accent-2/40 no-underline hover:underline hover:decoration-dashed hover:underline-offset-2" : "decoration-accent-2/40 underline decoration-dashed underline-offset-2"}`}
+			data-popover-target={`popover-description-${id}`}
+			data-popover-placement="bottom-end"
+			class={`cursor-pointer`}
+			aria-label="Show information for the linked content"
 		>
-			<span
-				data-popover-target={`popover-description-${id}`}
-				data-popover-placement="bottom-end"
-				class={`cursor-pointer ${isInterlinkedBack ? "font-mono text-sm" : ""}`}
-				data-href={linkedTo}
-				aria-label="Show information for the linked content"
-			>
-				{popoverSpanText ? popoverSpanText : <slot />}
-			</span>
+			{popoverSpanText ? popoverSpanText : <slot />}
 		</span>
-	)
-}
+	</span>
+) : (
+	<span
+		class={`text-link ${isInterlinkedBack ? "hover:decoration-accent-2/40 no-underline hover:underline hover:decoration-dashed hover:underline-offset-2" : "decoration-accent-2/40 underline decoration-dashed underline-offset-2"}`}
+	>
+		<span
+			data-popover-target={`popover-description-${id}`}
+			data-popover-placement="bottom-end"
+			class={`cursor-pointer ${isInterlinkedBack ? "font-mono text-sm" : ""}`}
+			data-href={linkedTo}
+			aria-label="Show information for the linked content"
+		>
+			{popoverSpanText ? popoverSpanText : <slot />}
+		</span>
+	</span>
+)}
 <template id={`template-popover-description-${id}`}>
 	<div
 		data-popover
@@ -62,33 +60,31 @@ if (linkedTo && (linkedTo.includes(footnotePattern + "/") || linkedTo.endsWith(f
 		role="tooltip"
 		class="popoverEl notion-popover hidden"
 	>
-		{
-			isFootnote ? (
-				<div class="space-y-2 p-3">
-					<NotionBlocks blocks={[block]} renderChildren={false} setId={false} />
-					<span data-popover-link>{""}</span>
-				</div>
-			) : (
-				<div
-					class="cursor-pointer space-y-2 p-3"
-					data-popover-card-link
-					data-href={linkedTo}
-					role="link"
-					tabindex="0"
-				>
-					{popoverTitle && <h3 class="notion-popover-title">{popoverTitle}</h3>}
-					<NotionBlocks blocks={[block]} renderChildren={false} setId={false} />
-					<a href={linkedTo} data-popover-link class="notion-popover-link">
-						{linkText}
-						<Icon
-							class="ms-1.5 h-3 w-3 rtl:rotate-180"
-							name={"jump"}
-							aria-hidden="true"
-							focusable="false"
-						/>
-					</a>
-				</div>
-			)
-		}
+		{isFootnote ? (
+			<div class="space-y-2 p-3">
+				<NotionBlocks blocks={[block]} renderChildren={false} setId={false} />
+				<span data-popover-link>{""}</span>
+			</div>
+		) : (
+			<div
+				class="cursor-pointer space-y-2 p-3"
+				data-popover-card-link
+				data-href={linkedTo}
+				role="link"
+				tabindex="0"
+			>
+				{popoverTitle && <h3 class="notion-popover-title">{popoverTitle}</h3>}
+				<NotionBlocks blocks={[block]} renderChildren={false} setId={false} />
+				<a href={linkedTo} data-popover-link class="notion-popover-link">
+					{linkText}
+					<Icon
+						class="ms-1.5 h-3 w-3 rtl:rotate-180"
+						name={"jump"}
+						aria-hidden="true"
+						focusable="false"
+					/>
+				</a>
+			</div>
+		)}
 	</div>
 </template>

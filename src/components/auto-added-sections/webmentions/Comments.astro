@@ -21,60 +21,58 @@ const comments = mentions.filter(
  */
 ---
 
-{
-	!!comments.length && (
-		<div class="no-rss">
-			<p class="text-accent-2 mb-0">
-				<strong>{comments.length}</strong> Mention{comments.length > 1 ? "s" : ""}
-			</p>
-			<ul class="divide-textColor/20 mt-0 divide-y ps-0" role="list">
-				{comments.map((mention) => (
-					<li class="my-0 flex items-start gap-x-5 py-5">
-						{mention.author?.photo && mention.author.photo !== "" ? (
-							mention.author.url && mention.author.url !== "" ? (
-								<a
-									href={mention.author.url}
-									class="webmention-avatar shrink-0"
-									target="_blank"
-									rel="noopener noreferrer"
-									title={mention.author.name}
-								>
-									<Image
-										class="my-0 h-12 w-12"
-										src={mention.author?.photo}
-										alt={mention.author?.name}
-										width={48}
-										height={48}
-									/>
-								</a>
-							) : (
+{!!comments.length && (
+	<div class="no-rss">
+		<p class="text-accent-2 mb-0">
+			<strong>{comments.length}</strong> Mention{comments.length > 1 ? "s" : ""}
+		</p>
+		<ul class="divide-textColor/20 mt-0 divide-y ps-0" role="list">
+			{comments.map((mention) => (
+				<li class="my-0 flex items-start gap-x-5 py-5">
+					{mention.author?.photo && mention.author.photo !== "" ? (
+						mention.author.url && mention.author.url !== "" ? (
+							<a
+								href={mention.author.url}
+								class="webmention-avatar shrink-0"
+								target="_blank"
+								rel="noopener noreferrer"
+								title={mention.author.name}
+							>
 								<Image
-									class="my-0 h-12 w-12 rounded-full"
+									class="my-0 h-12 w-12"
 									src={mention.author?.photo}
 									alt={mention.author?.name}
 									width={48}
 									height={48}
 								/>
-							)
-						) : null}
-						<div class="flex-auto">
-							<div class="flex items-center justify-between gap-x-2">
-								<p class="text-accent-2 my-0 line-clamp-1 font-semibold">{mention.author?.name}</p>
-								<a
-									href={mention.url}
-									class="hover:text-link transition-colors duration-150 ease-out"
-									target="_blank"
-									rel="noopener noreferrer"
-									title="Vist the source of this mention"
-								>
-									<Icon class="h-5 w-5" name="open-in-new" />
-								</a>
-							</div>
-							<p class="mt-1 mb-0 break-words [word-break:break-word]">{mention.content?.text}</p>
+							</a>
+						) : (
+							<Image
+								class="my-0 h-12 w-12 rounded-full"
+								src={mention.author?.photo}
+								alt={mention.author?.name}
+								width={48}
+								height={48}
+							/>
+						)
+					) : null}
+					<div class="flex-auto">
+						<div class="flex items-center justify-between gap-x-2">
+							<p class="text-accent-2 my-0 line-clamp-1 font-semibold">{mention.author?.name}</p>
+							<a
+								href={mention.url}
+								class="hover:text-link transition-colors duration-150 ease-out"
+								target="_blank"
+								rel="noopener noreferrer"
+								title="Vist the source of this mention"
+							>
+								<Icon class="h-5 w-5" name="open-in-new" />
+							</a>
 						</div>
-					</li>
-				))}
-			</ul>
-		</div>
-	)
-}
+						<p class="mt-1 mb-0 break-words [word-break:break-word]">{mention.content?.text}</p>
+					</div>
+				</li>
+			))}
+		</ul>
+	</div>
+)}

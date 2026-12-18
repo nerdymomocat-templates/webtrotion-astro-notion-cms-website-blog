@@ -31,156 +31,151 @@ try {
 	data-search-placeholder={searchPlaceholder}
 	data-compact-search-placeholder={compactSearchPlaceholder}
 >
-	{
-		import.meta.env.DEV ? (
-			<button type="button" disabled class="search-btn" aria-label="Search unavailable in dev">
-				<span aria-hidden="true">⌕</span>
+	{import.meta.env.DEV ? (
+		<button type="button" disabled class="search-btn" aria-label="Search unavailable in dev">
+			<span aria-hidden="true">⌕</span>
+		</button>
+	) : (
+		<>
+			<pagefind-config
+				instance="webtrotion-search"
+				bundle-path={pagefindBundlePath}
+				base-url={baseUrl}
+				excerpt-length="60"
+				highlight-param="highlight"
+				faceted
+			/>
+			<button type="button" disabled class="search-btn" aria-label="Open search">
+				<Icon class="h-7 w-7" name="search" />
 			</button>
-		) : (
-			<>
-				<pagefind-config
-					instance="webtrotion-search"
-					bundle-path={pagefindBundlePath}
-					base-url={baseUrl}
-					excerpt-length="60"
-					highlight-param="highlight"
-					faceted
-				/>
-				<button type="button" disabled class="search-btn" aria-label="Open search">
-					<Icon class="h-7 w-7" name="search" />
-				</button>
-				<dialog class="search-loading-modal" aria-label="Search" aria-busy="true">
-					<div class="search-loading-header">
-						<div class="search-loading-input" aria-hidden="true">
-							<Icon class="search-loading-input-icon" name="search" />
-							<span class="search-loading-input-text">{searchPlaceholder}</span>
+			<dialog class="search-loading-modal" aria-label="Search" aria-busy="true">
+				<div class="search-loading-header">
+					<div class="search-loading-input" aria-hidden="true">
+						<Icon class="search-loading-input-icon" name="search" />
+						<span class="search-loading-input-text">{searchPlaceholder}</span>
+					</div>
+				</div>
+				<div class="search-loading-body">
+					<span class="search-loading-spinner" role="status" aria-label="Loading search" />
+				</div>
+			</dialog>
+			<pagefind-modal id="webtrotion-search-modal" instance="webtrotion-search">
+				<pagefind-modal-header>
+					<pagefind-input
+						instance="webtrotion-search"
+						placeholder={searchPlaceholder}
+						debounce="150"
+					/>
+				</pagefind-modal-header>
+				<pagefind-modal-body>
+					<div class="webtrotion-search-shell">
+						<div class="webtrotion-search-filters" aria-label="Search filters">
+							<span class="webtrotion-search-filters-icon" aria-hidden="true">
+								<Icon name="filter-variant" aria-hidden="true" focusable="false" />
+							</span>
+							<pagefind-filter-dropdown
+								instance="webtrotion-search"
+								filter="collections"
+								label="Collections"
+								sort="count-desc"
+								hide-clear
+							/>
+							<pagefind-filter-dropdown
+								instance="webtrotion-search"
+								filter="tags"
+								label="Tags"
+								sort="count-desc"
+								hide-clear
+							/>
 						</div>
-					</div>
-					<div class="search-loading-body">
-						<span class="search-loading-spinner" role="status" aria-label="Loading search" />
-					</div>
-				</dialog>
-				<pagefind-modal id="webtrotion-search-modal" instance="webtrotion-search">
-					<pagefind-modal-header>
-						<pagefind-input
-							instance="webtrotion-search"
-							placeholder={searchPlaceholder}
-							debounce="150"
-						/>
-					</pagefind-modal-header>
-					<pagefind-modal-body>
-						<div class="webtrotion-search-shell">
-							<div class="webtrotion-search-filters" aria-label="Search filters">
-								<span class="webtrotion-search-filters-icon" aria-hidden="true">
-									<Icon name="filter-variant" aria-hidden="true" focusable="false" />
-								</span>
-								<pagefind-filter-dropdown
-									instance="webtrotion-search"
-									filter="collections"
-									label="Collections"
-									sort="count-desc"
-									hide-clear
+						<div class="webtrotion-search-content">
+							<section class="webtrotion-search-results-pane" aria-label="Search results">
+								<webtrotion-search-navigation
+									aria-label="Navigate site pages"
+									data-goto-index-url={gotoIndexUrl}
+									data-pinned-title={pinnedPost?.Title}
+									data-pinned-url={pinnedPost ? resolvePostHref(pinnedPost) : undefined}
+									data-pinned-collection={pinnedPost?.Collection}
+									data-pinned-excerpt={pinnedPost?.Excerpt}
+									data-pinned-icon-emoji={pinnedIconEmoji || undefined}
+									data-pinned-icon-image={pinnedIconImage || undefined}
 								/>
-								<pagefind-filter-dropdown
-									instance="webtrotion-search"
-									filter="tags"
-									label="Tags"
-									sort="count-desc"
-									hide-clear
-								/>
-							</div>
-							<div class="webtrotion-search-content">
-								<section class="webtrotion-search-results-pane" aria-label="Search results">
-									<webtrotion-search-navigation
-										aria-label="Navigate site pages"
-										data-goto-index-url={gotoIndexUrl}
-										data-pinned-title={pinnedPost?.Title}
-										data-pinned-url={pinnedPost ? resolvePostHref(pinnedPost) : undefined}
-										data-pinned-collection={pinnedPost?.Collection}
-										data-pinned-excerpt={pinnedPost?.Excerpt}
-										data-pinned-icon-emoji={pinnedIconEmoji || undefined}
-										data-pinned-icon-image={pinnedIconImage || undefined}
+								<p class="pagefind-summary pf-summary webtrotion-search-summary" aria-live="polite">
+									<span class="webtrotion-search-summary-count" />{" "}
+									<span class="webtrotion-search-summary-label" />
+								</p>
+								<webtrotion-search-results instance="webtrotion-search" max-sub-results="3" />
+								<div class="webtrotion-search-empty-state" hidden aria-live="polite">
+									<Image
+										class="webtrotion-search-empty-state-image"
+										loading="lazy"
+										src={noSearchMatchesImage}
+										alt=""
 									/>
-									<p
-										class="pagefind-summary pf-summary webtrotion-search-summary"
-										aria-live="polite"
-									>
-										<span class="webtrotion-search-summary-count" />{" "}
-										<span class="webtrotion-search-summary-label" />
-									</p>
-									<webtrotion-search-results instance="webtrotion-search" max-sub-results="3" />
-									<div class="webtrotion-search-empty-state" hidden aria-live="polite">
-										<Image
-											class="webtrotion-search-empty-state-image"
-											loading="lazy"
-											src={noSearchMatchesImage}
-											alt=""
-										/>
-										<div class="webtrotion-search-empty-state-copy">
-											<p class="webtrotion-search-empty-state-title">No results found</p>
-											<p>Try a different term or clear a filter to see more.</p>
-										</div>
+									<div class="webtrotion-search-empty-state-copy">
+										<p class="webtrotion-search-empty-state-title">No results found</p>
+										<p>Try a different term or clear a filter to see more.</p>
 									</div>
-								</section>
-								<div class="webtrotion-search-preview-slot">
-									<button
-										type="button"
-										class="webtrotion-search-preview-handle"
-										aria-expanded="true"
-										aria-controls="webtrotion-search-preview-panel"
-										tabindex="-1"
-									>
-										<span class="webtrotion-search-preview-handle-label">Preview</span>
-										<Icon
-											class="webtrotion-search-preview-handle-chevron"
-											name="chevron-down"
-											aria-hidden="true"
-											focusable="false"
-										/>
-									</button>
-									<webtrotion-search-preview
-										id="webtrotion-search-preview-panel"
-										instance="webtrotion-search"
-									/>
 								</div>
+							</section>
+							<div class="webtrotion-search-preview-slot">
+								<button
+									type="button"
+									class="webtrotion-search-preview-handle"
+									aria-expanded="true"
+									aria-controls="webtrotion-search-preview-panel"
+									tabindex="-1"
+								>
+									<span class="webtrotion-search-preview-handle-label">Preview</span>
+									<Icon
+										class="webtrotion-search-preview-handle-chevron"
+										name="chevron-down"
+										aria-hidden="true"
+										focusable="false"
+									/>
+								</button>
+								<webtrotion-search-preview
+									id="webtrotion-search-preview-panel"
+									instance="webtrotion-search"
+								/>
 							</div>
 						</div>
-					</pagefind-modal-body>
-					<pagefind-modal-footer>
-						<div class="webtrotion-search-navigation-hints" aria-label="Keyboard shortcuts">
-							<span>
-								<>
-									<kbd class="webtrotion-search-arrow-key">▲</kbd>
-									<kbd class="webtrotion-search-arrow-key">▼</kbd>
-								</>{" "}
-								Navigate
-							</span>
-							<span>
-								<kbd class="webtrotion-search-arrow-key">▶</kbd> Matches
-							</span>
-							<span>
-								<kbd class="webtrotion-search-symbol-key">⏎</kbd> Open
-							</span>
-							<span>
+					</div>
+				</pagefind-modal-body>
+				<pagefind-modal-footer>
+					<div class="webtrotion-search-navigation-hints" aria-label="Keyboard shortcuts">
+						<span>
+							<>
+								<kbd class="webtrotion-search-arrow-key">▲</kbd>
+								<kbd class="webtrotion-search-arrow-key">▼</kbd>
+							</>{" "}
+							Navigate
+						</span>
+						<span>
+							<kbd class="webtrotion-search-arrow-key">▶</kbd> Matches
+						</span>
+						<span>
+							<kbd class="webtrotion-search-symbol-key">⏎</kbd> Open
+						</span>
+						<span>
+							<kbd class="webtrotion-search-platform-modifier">⌘</kbd>
+							<kbd class="webtrotion-search-symbol-key">/</kbd> Search
+						</span>
+						<span>
+							<>
 								<kbd class="webtrotion-search-platform-modifier">⌘</kbd>
-								<kbd class="webtrotion-search-symbol-key">/</kbd> Search
-							</span>
-							<span>
-								<>
-									<kbd class="webtrotion-search-platform-modifier">⌘</kbd>
-									<kbd class="webtrotion-search-symbol-key">⌫</kbd>
-								</>{" "}
-								Clear
-							</span>
-							<span>
-								<kbd class="webtrotion-search-symbol-key">Esc</kbd> Close
-							</span>
-						</div>
-					</pagefind-modal-footer>
-				</pagefind-modal>
-			</>
-		)
-	}
+								<kbd class="webtrotion-search-symbol-key">⌫</kbd>
+							</>{" "}
+							Clear
+						</span>
+						<span>
+							<kbd class="webtrotion-search-symbol-key">Esc</kbd> Close
+						</span>
+					</div>
+				</pagefind-modal-footer>
+			</pagefind-modal>
+		</>
+	)}
 </site-search>
 
 <script>

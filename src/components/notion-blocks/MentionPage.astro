@@ -58,58 +58,56 @@ if (!external && icon && iconUrl) {
 }
 ---
 
-{
-	post && (
-		<a
-			href={hreflink}
-			class="site-page-link text-link inline items-center justify-center"
-			target={external ? "_blank" : undefined}
-			rel={external ? "nofollow noopener" : undefined}
-		>
-			<>
-				{external ? (
-					<span class="mr-1 inline">
-						<Icon
-							name={"external-link-mention"}
-							class="text-accent/80 inline h-4 w-4 align-sub"
-							aria-hidden="true"
-						/>
-					</span>
-				) : (
-					<span class="mr-1 inline">
-						{icon?.Type === "emoji" ? (
-							iconEmoji
-						) : icon &&
-						  (icon.Type === "external" ||
-								icon.Type === "file" ||
-								icon.Type === "custom_emoji" ||
-								icon.Type === "icon") ? (
-							downloadedIcon ? (
-								<Image
-									src={downloadedIcon}
-									class={`no-rss inline h-4 w-4 shrink-0 align-sub ${getIconTailwindFilterStyle(iconUrl || "")}`}
-									widths={[100]}
-									sizes="40px"
-									alt=""
-									format={getImageComponentFormat(downloadedIcon)}
-								/>
-							) : (
-								<img
-									src={externalIconPath}
-									class={`no-rss inline h-4 w-4 shrink-0 align-sub ${getIconTailwindFilterStyle(iconUrl || "")}`}
-									alt=""
-								/>
-							)
-						) : (
-							<Icon name={"document"} class="inline h-4 w-4 align-sub" aria-hidden="true" />
-						)}
-					</span>
-				)}
-				<span class="inline w-full">
-					{post.Title}
-					{external && <span class="sr-only">External link</span>}
+{post && (
+	<a
+		href={hreflink}
+		class="site-page-link text-link inline items-center justify-center"
+		target={external ? "_blank" : undefined}
+		rel={external ? "nofollow noopener" : undefined}
+	>
+		<>
+			{external ? (
+				<span class="mr-1 inline">
+					<Icon
+						name={"external-link-mention"}
+						class="text-accent/80 inline h-4 w-4 align-sub"
+						aria-hidden="true"
+					/>
 				</span>
-			</>
-		</a>
-	)
-}
+			) : (
+				<span class="mr-1 inline">
+					{icon?.Type === "emoji" ? (
+						iconEmoji
+					) : icon &&
+					  (icon.Type === "external" ||
+							icon.Type === "file" ||
+							icon.Type === "custom_emoji" ||
+							icon.Type === "icon") ? (
+						downloadedIcon ? (
+							<Image
+								src={downloadedIcon}
+								class={`no-rss inline h-4 w-4 shrink-0 align-sub ${getIconTailwindFilterStyle(iconUrl || "")}`}
+								widths={[100]}
+								sizes="40px"
+								alt=""
+								format={getImageComponentFormat(downloadedIcon)}
+							/>
+						) : (
+							<img
+								src={externalIconPath}
+								class={`no-rss inline h-4 w-4 shrink-0 align-sub ${getIconTailwindFilterStyle(iconUrl || "")}`}
+								alt=""
+							/>
+						)
+					) : (
+						<Icon name={"document"} class="inline h-4 w-4 align-sub" aria-hidden="true" />
+					)}
+				</span>
+			)}
+			<span class="inline w-full">
+				{post.Title}
+				{external && <span class="sr-only">External link</span>}
+			</span>
+		</>
+	</a>
+)}

@@ -133,105 +133,92 @@ const paginationProps = {
 		{description && <q class="-mt-3 mb-6 block italic">{description}</q>}
 		<div class="listing-grid">
 			<section aria-label="Blog post list" class="col-span-3 print:col-span-full">
-				{
-					FULL_PREVIEW_COLLECTIONS.includes(collection) ? (
-						/* Full preview (stream) mode for full-preview collections */
-						<ul class="space-y-4 text-start">
-							{resetFirstImage() &&
-								postsWithCacheInfo.map(
-									({ post, shouldUseCache, postLastUpdatedBeforeLastBuild }) => (
-										<>
-											{resetCurrentHeadings() && (
-												<li>
-													<PostPreviewFull
-														post_full_preview={post}
-														shouldUseCache={shouldUseCache}
-														postLastUpdatedBeforeLastBuild={postLastUpdatedBeforeLastBuild}
-														as="h2"
-														withDesc
-													/>
-													<hr class="divider bg-accent/20 mx-auto my-4 h-0.5 w-full rounded-sm border-none" />
-												</li>
-											)}
-										</>
-									),
-								)}
-						</ul>
-					) : LISTING_VIEW === "gallery" ? (
-						/* Gallery mode for non-full-preview collections */
-						<div class="gallery-grid">
-							{postsWithCacheInfo.map(({ post }) => (
-								<PostCardGallery post={post} as="h2" />
+				{FULL_PREVIEW_COLLECTIONS.includes(collection) ? (
+					/* Full preview (stream) mode for full-preview collections */
+					<ul class="space-y-4 text-start">
+						{resetFirstImage() &&
+							postsWithCacheInfo.map(({ post, shouldUseCache, postLastUpdatedBeforeLastBuild }) => (
+								<>
+									{resetCurrentHeadings() && (
+										<li>
+											<PostPreviewFull
+												post_full_preview={post}
+												shouldUseCache={shouldUseCache}
+												postLastUpdatedBeforeLastBuild={postLastUpdatedBeforeLastBuild}
+												as="h2"
+												withDesc
+											/>
+											<hr class="divider bg-accent/20 mx-auto my-4 h-0.5 w-full rounded-sm border-none" />
+										</li>
+									)}
+								</>
 							))}
-						</div>
-					) : (
-						/* List mode for non-full-preview collections */
-						<ul class="space-y-4 text-start">
-							{postsWithCacheInfo.map(({ post }) => (
-								<li class="post-list-item">
-									<PostPreview post={post} as="h2" withDesc />
-								</li>
-							))}
-						</ul>
-					)
-				}
+					</ul>
+				) : LISTING_VIEW === "gallery" ? (
+					/* Gallery mode for non-full-preview collections */
+					<div class="gallery-grid">
+						{postsWithCacheInfo.map(({ post }) => (
+							<PostCardGallery post={post} as="h2" />
+						))}
+					</div>
+				) : (
+					/* List mode for non-full-preview collections */
+					<ul class="space-y-4 text-start">
+						{postsWithCacheInfo.map(({ post }) => (
+							<li class="post-list-item">
+								<PostPreview post={post} as="h2" withDesc />
+							</li>
+						))}
+					</ul>
+				)}
 				<Pagination {...paginationProps} />
 			</section>
-			{
-				!!uniqueTags.length && (
-					<aside class="col-span-3 sm:col-span-1 print:hidden">
-						<h2 class="listing-section-heading">
-							<Icon class="h-6 w-6" name={"tag-multiple"} aria-hidden="true" focusable="false" />
-							Tags
-						</h2>
-						<ul class="flex flex-wrap gap-2">
-							{uniqueTags.map((tag) => (
-								<li>
-									<a
-										class={`flex items-center justify-center rounded-lg px-2 ${getNotionColorToTailwindColor(
-											tag.color + "-background",
-											true,
-										)}`}
-										href={getNavLink("/tags/" + slugify(tag.name) + "/")}
-										aria-label={`View all posts with the tag: ${tag.name}`}
-									>
-										{tag.name}
-										<span class="ml-2 rounded-sm bg-gray-100 px-1 text-xs text-rose-800 dark:bg-gray-800 dark:text-rose-300">
-											{tag.count}
-										</span>
-									</a>
-								</li>
-							))}
-						</ul>
-						<span class="mt-4 block sm:text-end">
-							<a class="view-all-link" href={getNavLink("/tags/")} aria-label="View all tags">
-								View all
-								<Icon class="h-4 w-4" name={"next"} aria-hidden="true" focusable="false" />
-							</a>
-						</span>
-					</aside>
-				)
-			}
+			{!!uniqueTags.length && (
+				<aside class="col-span-3 sm:col-span-1 print:hidden">
+					<h2 class="listing-section-heading">
+						<Icon class="h-6 w-6" name={"tag-multiple"} aria-hidden="true" focusable="false" />
+						Tags
+					</h2>
+					<ul class="flex flex-wrap gap-2">
+						{uniqueTags.map((tag) => (
+							<li>
+								<a
+									class={`flex items-center justify-center rounded-lg px-2 ${getNotionColorToTailwindColor(
+										tag.color + "-background",
+										true,
+									)}`}
+									href={getNavLink("/tags/" + slugify(tag.name) + "/")}
+									aria-label={`View all posts with the tag: ${tag.name}`}
+								>
+									{tag.name}
+									<span class="ml-2 rounded-sm bg-gray-100 px-1 text-xs text-rose-800 dark:bg-gray-800 dark:text-rose-300">
+										{tag.count}
+									</span>
+								</a>
+							</li>
+						))}
+					</ul>
+					<span class="mt-4 block sm:text-end">
+						<a class="view-all-link" href={getNavLink("/tags/")} aria-label="View all tags">
+							View all
+							<Icon class="h-4 w-4" name={"next"} aria-hidden="true" focusable="false" />
+						</a>
+					</span>
+				</aside>
+			)}
 		</div>
 	</PageLayout>
-	{
-		FULL_PREVIEW_COLLECTIONS.includes(collection) && (
-			<>
-				<button
-					id="to-top-btn"
-					class="fixed end-4 bottom-8 z-30 flex h-10 w-10 translate-y-28 cursor-pointer items-center justify-center rounded-full border-2 border-transparent bg-zinc-200 text-3xl opacity-0 transition-[color,background-color,border-color,transform,opacity] duration-200 ease-out hover:border-zinc-400 data-[show=true]:translate-y-0 data-[show=true]:opacity-100 sm:end-8 sm:h-12 sm:w-12 dark:bg-zinc-700 print:hidden"
-					aria-label="Back to Top"
-					data-show="false"
-				>
-					<Icon
-						name={"to-top"}
-						class="h-6 w-6"
-						aria-label="Go Back to Top"
-						stroke-linecap="round"
-					/>
-				</button>
-				<script src="../../../scripts/to-top-btn.ts" />
-			</>
-		)
-	}
+	{FULL_PREVIEW_COLLECTIONS.includes(collection) && (
+		<>
+			<button
+				id="to-top-btn"
+				class="fixed end-4 bottom-8 z-30 flex h-10 w-10 translate-y-28 cursor-pointer items-center justify-center rounded-full border-2 border-transparent bg-zinc-200 text-3xl opacity-0 transition-[color,background-color,border-color,transform,opacity] duration-200 ease-out hover:border-zinc-400 data-[show=true]:translate-y-0 data-[show=true]:opacity-100 sm:end-8 sm:h-12 sm:w-12 dark:bg-zinc-700 print:hidden"
+				aria-label="Back to Top"
+				data-show="false"
+			>
+				<Icon name={"to-top"} class="h-6 w-6" aria-label="Go Back to Top" stroke-linecap="round" />
+			</button>
+			<script src="../../../scripts/to-top-btn.ts" />
+		</>
+	)}
 </>

@@ -23,20 +23,20 @@ try {
 } catch {}
 ---
 
-{
-	emoji ? (
-		<span data-pagefind-meta="page_icon_emoji" data-pagefind-ignore hidden aria-hidden="true">
-			{emoji}
-		</span>
-	) : image ? (
-		<span
-			data-pagefind-meta="page_icon_image[data-pagefind-icon-url]"
-			data-pagefind-icon-url={image}
-			data-pagefind-ignore
-			hidden
-			aria-hidden="true"
-		/>
-	) : null
-}
+{emoji ? (
+	<span data-pagefind-meta="page_icon_emoji" data-pagefind-ignore hidden aria-hidden="true">
+		{emoji}
+	</span>
+) : image ? (
+	<span
+		data-pagefind-meta="page_icon_image[data-pagefind-icon-url]"
+		data-pagefind-icon-url={image}
+		data-pagefind-ignore
+		hidden
+		aria-hidden="true"
+	/>
+) : null}
 {/* Keep Pagefind titles free of the site-name suffix. */}
-<span data-pagefind-meta="title" data-pagefind-ignore hidden aria-hidden="true">{post.Title}</span>
+<span data-pagefind-meta="title" data-pagefind-ignore hidden aria-hidden="true">
+	{post.Title}
+</span>

@@ -166,84 +166,82 @@ if (pageFound && page.Slug === HOME_PAGE_SLUG && RECENT_POSTS_ON_HOME_PAGE) {
 }
 ---
 
-{
-	pageFound && resetFirstImage() && setTrackCurrentPageId(page.PageId) && (
-		<>
-			<PageLayout
-				meta={{
-					title: page.Title || siteInfo.title,
-					description: page.Excerpt || siteInfo.description,
-					ogImage: `/og-image/${page.Slug}.png`,
-					hasMarkdownAlternate: MARKDOWN_EXPORT_ENABLED,
-				}}
-			>
+{pageFound && resetFirstImage() && setTrackCurrentPageId(page.PageId) && (
+	<>
+		<PageLayout
+			meta={{
+				title: page.Title || siteInfo.title,
+				description: page.Excerpt || siteInfo.description,
+				ogImage: `/og-image/${page.Slug}.png`,
+				hasMarkdownAlternate: MARKDOWN_EXPORT_ENABLED,
+			}}
+		>
+			<div class="reading-column">
+				<article class="break-words" data-pagefind-body>
+					<PagefindIconMetadata post={page} />
+					{shouldUseCache && cachedHtml ? (
+						<div class="post-body" data-html-type="cached" set:html={cachedHtml} />
+					) : (
+						<div class="post-body" data-html-type="new">
+							<NotionBlocks blocks={blocks} />
+							{adjustedFootnotesConfig?.["in-page-footnotes-settings"]?.enabled &&
+								adjustedFootnotesConfig?.["in-page-footnotes-settings"]?.[
+									"generate-footnotes-section"
+								] &&
+								footnotesInPage && <FootnotesSection footnotes={footnotesInPage} />}
+							{/* Bibliography section */}
+							{BIBTEX_CITATIONS_ENABLED &&
+								CITATIONS?.["extract-and-process-bibtex-citations"]?.[
+									"generate-bibliography-section"
+								] &&
+								citationsInPage &&
+								citationsInPage.length > 0 && (
+									<BibliographySection citations={citationsInPage} />
+								)}{" "}
+						</div>
+					)}
+					{!!headings.length && <TOC headings={headings} />}
+				</article>
+			</div>
+			{RECENT_POSTS_ON_HOME_PAGE && recent_posts && (
 				<div class="reading-column">
-					<article class="break-words" data-pagefind-body>
-						<PagefindIconMetadata post={page} />
-						{shouldUseCache && cachedHtml ? (
-							<div class="post-body" data-html-type="cached" set:html={cachedHtml} />
-						) : (
-							<div class="post-body" data-html-type="new">
-								<NotionBlocks blocks={blocks} />
-								{adjustedFootnotesConfig?.["in-page-footnotes-settings"]?.enabled &&
-									adjustedFootnotesConfig?.["in-page-footnotes-settings"]?.[
-										"generate-footnotes-section"
-									] &&
-									footnotesInPage && <FootnotesSection footnotes={footnotesInPage} />}
-								{/* Bibliography section */}
-								{BIBTEX_CITATIONS_ENABLED &&
-									CITATIONS?.["extract-and-process-bibtex-citations"]?.[
-										"generate-bibliography-section"
-									] &&
-									citationsInPage &&
-									citationsInPage.length > 0 && (
-										<BibliographySection citations={citationsInPage} />
-									)}{" "}
+					<h2 id="auto-recent-posts" class="hasId">
+						<strong class="font-semibold">Recent Posts</strong>
+					</h2>
+					<section aria-label="Recent posts list">
+						{LISTING_VIEW === "gallery" ? (
+							<div class="gallery-grid">
+								{recent_posts.map((post) => (
+									<PostCardGallery post={post} as="h3" />
+								))}
 							</div>
+						) : (
+							<ul>
+								{recent_posts.map((post) => (
+									<li>
+										<PostPreview post={post} as="h3" withDesc />
+									</li>
+								))}
+							</ul>
 						)}
-						{!!headings.length && <TOC headings={headings} />}
-					</article>
+						<span class="mt-4 block sm:text-end">
+							<a class="view-all-link" href={getNavLink("/posts/")} aria-label="View all posts">
+								View all
+								<Icon class="h-4 w-4" name={"next"} aria-hidden="true" focusable="false" />
+							</a>
+						</span>
+					</section>
 				</div>
-				{RECENT_POSTS_ON_HOME_PAGE && recent_posts && (
-					<div class="reading-column">
-						<h2 id="auto-recent-posts" class="hasId">
-							<strong class="font-semibold">Recent Posts</strong>
-						</h2>
-						<section aria-label="Recent posts list">
-							{LISTING_VIEW === "gallery" ? (
-								<div class="gallery-grid">
-									{recent_posts.map((post) => (
-										<PostCardGallery post={post} as="h3" />
-									))}
-								</div>
-							) : (
-								<ul>
-									{recent_posts.map((post) => (
-										<li>
-											<PostPreview post={post} as="h3" withDesc />
-										</li>
-									))}
-								</ul>
-							)}
-							<span class="mt-4 block sm:text-end">
-								<a class="view-all-link" href={getNavLink("/posts/")} aria-label="View all posts">
-									View all
-									<Icon class="h-4 w-4" name={"next"} aria-hidden="true" focusable="false" />
-								</a>
-							</span>
-						</section>
-					</div>
-				)}
-			</PageLayout>
-
-			<button id="to-top-btn" class="to-top-btn" aria-label="Back to Top" data-show="false">
-				<Icon name={"to-top"} class="h-6 w-6" aria-label="Go Back to Top" stroke-linecap="round" />
-			</button>
-			{MARKDOWN_EXPORT_ENABLED && page.Slug !== HOME_PAGE_SLUG && (
-				<CopyMarkdownButton class="copy-floating-btn" buttonClass="justify-center" />
 			)}
+		</PageLayout>
 
-			<script src="../scripts/to-top-btn.ts" />
-		</>
-	)
-}
+		<button id="to-top-btn" class="to-top-btn" aria-label="Back to Top" data-show="false">
+			<Icon name={"to-top"} class="h-6 w-6" aria-label="Go Back to Top" stroke-linecap="round" />
+		</button>
+		{MARKDOWN_EXPORT_ENABLED && page.Slug !== HOME_PAGE_SLUG && (
+			<CopyMarkdownButton class="copy-floating-btn" buttonClass="justify-center" />
+		)}
+
+		<script src="../scripts/to-top-btn.ts" />
+	</>
+)}

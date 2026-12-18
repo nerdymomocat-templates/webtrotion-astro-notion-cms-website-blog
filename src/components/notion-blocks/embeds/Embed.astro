@@ -68,33 +68,31 @@ const plainTextCaption = joinPlainText(block.Embed?.Caption || []);
 	class:list={["embedded-info max-w-full pb-2", { "webtrotion-wide-breakout": isWide }]}
 	id={setId ? block.Id : undefined}
 >
-	{
-		url ? (
-			isTweetURL(url) ? (
-				<TweetEmbed url={url} />
-			) : isBlueskyAppURL(url) ? (
-				<BlueskyEmbed url={url} />
-			) : isTikTokURL(url) ? (
-				<TikTokEmbed url={url} caption={plainTextCaption} />
-			) : isInstagramURL(url) ? (
-				<InstagramEmbed url={url} caption={plainTextCaption} />
-			) : isPinterestURL(url) ? (
-				<PinterestEmbed url={url} caption={plainTextCaption} />
-			) : isCodePenURL(url) ? (
-				<CodePenEmbed url={url} caption={plainTextCaption} />
-			) : isSpotifyURL(url) ? (
-				<SpotifyEmbed url={url} caption={plainTextCaption} />
-			) : isGoogleMapsURL(url) ? (
-				<GoogleMapsEmbed url={url} caption={plainTextCaption} />
-			) : isNotionEmbedURL(url) ? (
-				<NotionEmbed url={url} caption={plainTextCaption} />
-			) : (await isEmbeddableURL(url)) ? (
-				<EmbedGeneric url={url} caption={plainTextCaption} />
-			) : (
-				<Bookmark block={block} urlMap={urlMap} />
-			)
-		) : null
-	}
+	{url ? (
+		isTweetURL(url) ? (
+			<TweetEmbed url={url} />
+		) : isBlueskyAppURL(url) ? (
+			<BlueskyEmbed url={url} />
+		) : isTikTokURL(url) ? (
+			<TikTokEmbed url={url} caption={plainTextCaption} />
+		) : isInstagramURL(url) ? (
+			<InstagramEmbed url={url} caption={plainTextCaption} />
+		) : isPinterestURL(url) ? (
+			<PinterestEmbed url={url} caption={plainTextCaption} />
+		) : isCodePenURL(url) ? (
+			<CodePenEmbed url={url} caption={plainTextCaption} />
+		) : isSpotifyURL(url) ? (
+			<SpotifyEmbed url={url} caption={plainTextCaption} />
+		) : isGoogleMapsURL(url) ? (
+			<GoogleMapsEmbed url={url} caption={plainTextCaption} />
+		) : isNotionEmbedURL(url) ? (
+			<NotionEmbed url={url} caption={plainTextCaption} />
+		) : (await isEmbeddableURL(url)) ? (
+			<EmbedGeneric url={url} caption={plainTextCaption} />
+		) : (
+			<Bookmark block={block} urlMap={urlMap} />
+		)
+	) : null}
 	<Caption richTexts={block.Embed?.Caption} block={block} />
 </div>
 

@@ -71,97 +71,95 @@ const shouldShowInMargin = (() => {
 ---
 
 {/* If no citation content found, render as muted text (broken reference) */}
-{
-	!citation ? (
-		<span class="citation-marker-broken text-textColor/70" title="Citation not found">
-			{richText.PlainText}
-		</span>
-	) : (
-		<>
-			{/* Render citation marker with appropriate attributes for popover or margin mode */}
-			{shouldShowInMargin ? (
-				<span class="citation-marker-underline">
-					<span
-						data-margin-note={uniqueId}
-						data-citation-key={citation.Key}
-						data-popover-target={`popover-description-${uniqueId}`}
-						data-popover-placement="bottom-end"
-						class="citation-marker-ref"
-						aria-label="Show information for the linked content"
-					>
-						{displayText}
-					</span>
-				</span>
-			) : (
-				<span class="citation-marker-underline">
-					<span
-						data-popover-target={`popover-description-${uniqueId}`}
-						data-citation-key={citation.Key}
-						data-popover-placement="bottom-end"
-						class="citation-marker-ref"
-						aria-label="Show information for the linked content"
-					>
-						{displayText}
-					</span>
-				</span>
-			)}
-
-			{/* Template for popover content */}
-			<template id={`template-popover-description-${uniqueId}`}>
-				<div
-					data-popover
-					id={`popover-description-${uniqueId}`}
-					data-source-block-id={blockID}
+{!citation ? (
+	<span class="citation-marker-broken text-textColor/70" title="Citation not found">
+		{richText.PlainText}
+	</span>
+) : (
+	<>
+		{/* Render citation marker with appropriate attributes for popover or margin mode */}
+		{shouldShowInMargin ? (
+			<span class="citation-marker-underline">
+				<span
+					data-margin-note={uniqueId}
 					data-citation-key={citation.Key}
-					role="tooltip"
-					class="popoverEl notion-popover hidden"
+					data-popover-target={`popover-description-${uniqueId}`}
+					data-popover-placement="bottom-end"
+					class="citation-marker-ref"
+					aria-label="Show information for the linked content"
 				>
-					<div class="space-y-2 p-2">
-						<div class="citation-content" set:html={citation.FormattedEntry} />
-						{showBibliography && (
-							<div class="jump-to-bibliography pt-2">
-								<a
-									href={`#citation-def-${citation.Key}`}
-									data-popover-link
-									data-jump-to-bibliography
-									data-target-id={`citation-def-${citation.Key}`}
-									data-origin-block={blockID}
-									class="notion-popover-link"
-								>
-									{"Jump to bibliography"}
-									<Icon
-										class="text-accent group-hover:text-accent-2 ms-1.5 h-3 w-3 rtl:rotate-180"
-										name={"jump"}
-										aria-hidden="true"
-										focusable="false"
-									/>
-								</a>
-							</div>
-						)}
-					</div>
-				</div>
-			</template>
+					{displayText}
+				</span>
+			</span>
+		) : (
+			<span class="citation-marker-underline">
+				<span
+					data-popover-target={`popover-description-${uniqueId}`}
+					data-citation-key={citation.Key}
+					data-popover-placement="bottom-end"
+					class="citation-marker-ref"
+					aria-label="Show information for the linked content"
+				>
+					{displayText}
+				</span>
+			</span>
+		)}
 
-			{/* Template for margin notes content (same structure, used by margin notes script) */}
-			{shouldShowInMargin && (
-				<template id={`template-margin-${uniqueId}`}>
-					<div class="text-sm!">
-						<span class="text-quote font-mono text-xs!">{displayText}</span>{" "}
-						<span class="citation-content" set:html={citation.FormattedEntry} />
-						{showBibliography && (
+		{/* Template for popover content */}
+		<template id={`template-popover-description-${uniqueId}`}>
+			<div
+				data-popover
+				id={`popover-description-${uniqueId}`}
+				data-source-block-id={blockID}
+				data-citation-key={citation.Key}
+				role="tooltip"
+				class="popoverEl notion-popover hidden"
+			>
+				<div class="space-y-2 p-2">
+					<div class="citation-content" set:html={citation.FormattedEntry} />
+					{showBibliography && (
+						<div class="jump-to-bibliography pt-2">
 							<a
 								href={`#citation-def-${citation.Key}`}
+								data-popover-link
 								data-jump-to-bibliography
 								data-target-id={`citation-def-${citation.Key}`}
 								data-origin-block={blockID}
-								class="text-link/90 ml-1 inline-flex items-center gap-1 align-middle hover:underline"
+								class="notion-popover-link"
 							>
-								<Icon class="inline-block h-3 w-3" name={"jump"} />
+								{"Jump to bibliography"}
+								<Icon
+									class="text-accent group-hover:text-accent-2 ms-1.5 h-3 w-3 rtl:rotate-180"
+									name={"jump"}
+									aria-hidden="true"
+									focusable="false"
+								/>
 							</a>
-						)}
-					</div>
-				</template>
-			)}
-		</>
-	)
-}
+						</div>
+					)}
+				</div>
+			</div>
+		</template>
+
+		{/* Template for margin notes content (same structure, used by margin notes script) */}
+		{shouldShowInMargin && (
+			<template id={`template-margin-${uniqueId}`}>
+				<div class="text-sm!">
+					<span class="text-quote font-mono text-xs!">{displayText}</span>{" "}
+					<span class="citation-content" set:html={citation.FormattedEntry} />
+					{showBibliography && (
+						<a
+							href={`#citation-def-${citation.Key}`}
+							data-jump-to-bibliography
+							data-target-id={`citation-def-${citation.Key}`}
+							data-origin-block={blockID}
+							class="text-link/90 ml-1 inline-flex items-center gap-1 align-middle hover:underline"
+						>
+							<Icon class="inline-block h-3 w-3" name={"jump"} />
+						</a>
+					)}
+				</div>
+			</template>
+		)}
+	</>
+)}

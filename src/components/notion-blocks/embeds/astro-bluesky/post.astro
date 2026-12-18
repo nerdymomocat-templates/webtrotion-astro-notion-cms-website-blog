@@ -47,12 +47,12 @@ const formatter = new Intl.DateTimeFormat("en-US", {
 		<div class="bsky-post-header">
 			<Avatar user={author} link={true} />
 			<div class="bsky-user-info">
-				<a href={authorUrl} target="_blank" rel="noopener noreferrer" class="bsky-display-name"
-					>{author?.displayName}</a
-				>
-				<a href={authorUrl} target="_blank" rel="noopener noreferrer" class="bsky-username"
-					>@{author?.handle}</a
-				>
+				<a href={authorUrl} target="_blank" rel="noopener noreferrer" class="bsky-display-name">
+					{author?.displayName}
+				</a>
+				<a href={authorUrl} target="_blank" rel="noopener noreferrer" class="bsky-username">
+					@{author?.handle}
+				</a>
 			</div>
 			<a href={postUrl} target="_blank" rel="noopener noreferrer" class="bsky-logo-link">
 				<img

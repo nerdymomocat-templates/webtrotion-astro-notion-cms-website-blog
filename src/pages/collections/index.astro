@@ -15,27 +15,25 @@ const collections = await getCollectionsWDesc();
 <PageLayout meta={meta}>
 	<h1 class="title mb-6">Collections</h1>
 	<ul class="space-y-4">
-		{
-			collections!.map(({ name, description }) => (
-				<li class="flex max-w-full flex-col items-start gap-x-2">
+		{collections!.map(({ name, description }) => (
+			<li class="flex max-w-full flex-col items-start gap-x-2">
+				<div>
+					<a
+						class="site-page-link inline-block"
+						href={getNavLink("/collections/" + slugify(name) + "/")}
+						title={`View posts within collection: ${name}`}
+						data-astro-prefetch
+						aria-label={`View posts within collection: ${name}`}
+					>
+						{name}
+					</a>
+				</div>
+				{description && description.trim() !== "" && (
 					<div>
-						<a
-							class="site-page-link inline-block"
-							href={getNavLink("/collections/" + slugify(name) + "/")}
-							title={`View posts within collection: ${name}`}
-							data-astro-prefetch
-							aria-label={`View posts within collection: ${name}`}
-						>
-							{name}
-						</a>
+						<q class="block italic">{description}</q>
 					</div>
-					{description && description.trim() !== "" && (
-						<div>
-							<q class="block italic">{description}</q>
-						</div>
-					)}
-				</li>
-			))
-		}
+				)}
+			</li>
+		))}
 	</ul>
 </PageLayout>

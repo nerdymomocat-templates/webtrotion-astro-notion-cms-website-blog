@@ -8,12 +8,10 @@ export interface Props {
 const { richText } = Astro.props;
 ---
 
-{
-	richText.Annotation.Underline ? (
-		<span class="annotation-underline">
-			<slot />
-		</span>
-	) : (
+{richText.Annotation.Underline ? (
+	<span class="annotation-underline">
 		<slot />
-	)
-}
+	</span>
+) : (
+	<slot />
+)}

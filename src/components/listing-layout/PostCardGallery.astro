@@ -72,56 +72,50 @@ const hasAuthors = post.Authors !== undefined && post.Authors.length > 0;
 	>
 		{/* Image Container - 3:2 aspect ratio */}
 		<div class="post-card-image-container">
-			{
-				featuredImageMetadata ? (
-					<Image
-						src={featuredImageMetadata}
-						alt={post.Title}
-						class="post-card-image"
-						loading="lazy"
-						decoding="async"
-						widths={[400, 600]}
-						sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-						{...(OPTIMIZE_IMAGES ? { quality: 80 } : {})}
-					/>
-				) : featuredImageUrl ? (
-					<img
-						src={featuredImageUrl}
-						alt={post.Title}
-						class="post-card-image"
-						loading="lazy"
-						decoding="async"
-					/>
-				) : (
-					/* Placeholder with initials */
-					<div class="post-card-placeholder">
-						<span>{initials}</span>
-					</div>
-				)
-			}
+			{featuredImageMetadata ? (
+				<Image
+					src={featuredImageMetadata}
+					alt={post.Title}
+					class="post-card-image"
+					loading="lazy"
+					decoding="async"
+					widths={[400, 600]}
+					sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+					{...(OPTIMIZE_IMAGES ? { quality: 80 } : {})}
+				/>
+			) : featuredImageUrl ? (
+				<img
+					src={featuredImageUrl}
+					alt={post.Title}
+					class="post-card-image"
+					loading="lazy"
+					decoding="async"
+				/>
+			) : (
+				/* Placeholder with initials */
+				<div class="post-card-placeholder">
+					<span>{initials}</span>
+				</div>
+			)}
 			{/* External badge */}
-			{
-				external && (
-					<div class="post-card-badge">
-						<Icon name={"external-link"} class="h-3 w-3" aria-hidden="true" />
-						Ext
-					</div>
-				)
-			}
+			{external && (
+				<div class="post-card-badge">
+					<Icon name={"external-link"} class="h-3 w-3" aria-hidden="true" />
+					Ext
+				</div>
+			)}
 			{/* Pinned badge */}
-			{
-				post.Pinned && (
-					<div class="absolute top-2 left-2">
-						<Icon
-							class="h-5 w-5"
-							name={"pin"}
-							aria-label="Pinned Post"
-							focusable="false"
-							fill="#D50B0D"
-						/>
-					</div>
-				)
-			}
+			{post.Pinned && (
+				<div class="absolute top-2 left-2">
+					<Icon
+						class="h-5 w-5"
+						name={"pin"}
+						aria-label="Pinned Post"
+						focusable="false"
+						fill="#D50B0D"
+					/>
+				</div>
+			)}
 		</div>
 
 		{/* Card Content */}
@@ -140,47 +134,43 @@ const hasAuthors = post.Authors !== undefined && post.Authors.length > 0;
 	</a>
 
 	{/* Authors - outside main link to allow separate navigation */}
-	{
-		hasAuthors && (
-			<div class="post-card-authors">
-				{post.Authors!.map((author, i) => (
-					<>
-						<a
-							class="post-card-author-link"
-							aria-label={`View posts by ${author.name}`}
-							href={getNavLink("/authors/" + slugify(author.name) + "/")}
-						>
-							{author.name}
-						</a>
-						{i < post.Authors!.length - 1 && <span class="text-textColor/40 text-[10px]">, </span>}
-					</>
-				))}
-			</div>
-		)
-	}
+	{hasAuthors && (
+		<div class="post-card-authors">
+			{post.Authors!.map((author, i) => (
+				<>
+					<a
+						class="post-card-author-link"
+						aria-label={`View posts by ${author.name}`}
+						href={getNavLink("/authors/" + slugify(author.name) + "/")}
+					>
+						{author.name}
+					</a>
+					{i < post.Authors!.length - 1 && <span class="text-textColor/40 text-[10px]">, </span>}
+				</>
+			))}
+		</div>
+	)}
 
 	{/* Tags - outside main link to allow separate navigation */}
-	{
-		post.Tags && post.Tags.length > 0 && (
-			<div class="post-card-tags">
-				{post.Tags.slice(0, 3).map((tag) => (
-					<>
-						<a
-							class={`notion-tag text-xs ${getNotionColorToTailwindColor(
-								tag.color + "-background",
-								true,
-							)}`}
-							aria-label={`View more blogs with the tag ${tag.name}`}
-							href={getNavLink("/tags/" + slugify(tag.name) + "/")}
-						>
-							{tag.name}
-						</a>{" "}
-					</>
-				))}
-				{post.Tags.length > 3 && (
-					<span class="text-textColor/50 text-[10px]">+{post.Tags.length - 3}</span>
-				)}
-			</div>
-		)
-	}
+	{post.Tags && post.Tags.length > 0 && (
+		<div class="post-card-tags">
+			{post.Tags.slice(0, 3).map((tag) => (
+				<>
+					<a
+						class={`notion-tag text-xs ${getNotionColorToTailwindColor(
+							tag.color + "-background",
+							true,
+						)}`}
+						aria-label={`View more blogs with the tag ${tag.name}`}
+						href={getNavLink("/tags/" + slugify(tag.name) + "/")}
+					>
+						{tag.name}
+					</a>{" "}
+				</>
+			))}
+			{post.Tags.length > 3 && (
+				<span class="text-textColor/50 text-[10px]">+{post.Tags.length - 3}</span>
+			)}
+		</div>
+	)}
 </article>

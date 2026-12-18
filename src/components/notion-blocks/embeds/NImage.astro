@@ -92,78 +92,74 @@ const imageSizes =
 			: undefined;
 ---
 
-{
-	(downloadedImage || externalImageUrl) && (
-		<figure
-			class:list={["notion-image-figure", { "webtrotion-wide-breakout": isWide }]}
-			id={setId ? block.Id : undefined}
-		>
-			<div class="notion-image-container">
-				{ENABLE_LIGHTBOX ? (
-					<a
-						data-type="image"
-						href={downloadedImage ? lightboxImageUrl : externalImageUrl}
-						class="mediaglightbox no-rss"
-						data-description={plainTextCaption}
-						aria-label={`Open image with alt ${plainTextCaption} in lightbox`}
-					>
-						{downloadedImage ? (
-							<Image
-								src={downloadedImage}
-								alt={altText}
-								priority={isFirstImage}
-								{...(!isFirstImage ? { loading: "lazy", decoding: "async" } : {})}
-								{...(OPTIMIZE_IMAGES ? { quality: 85 } : {})}
-								{...(imageWidths ? { widths: imageWidths } : {})}
-								{...(imageSizes ? { sizes: imageSizes } : {})}
-								class="imagemedia notion-image"
-								format={
-									OPTIMIZE_IMAGES
-										? getImageComponentFormat(downloadedImage)
-										: downloadedImage.format
-								}
-							/>
-						) : (
-							<img
-								class="imagemedia notion-image"
-								loading={isFirstImage ? "eager" : "lazy"}
-								decoding={isFirstImage ? "sync" : "async"}
-								fetchpriority={isFirstImage ? "high" : undefined}
-								src={externalImageUrl}
-								alt={altText}
-								width={externalImageDimensions ? externalImageDimensions.width : undefined}
-								height={externalImageDimensions ? externalImageDimensions.height : undefined}
-							/>
-						)}
-					</a>
-				) : downloadedImage ? (
-					<Image
-						src={downloadedImage}
-						alt={altText}
-						priority={isFirstImage}
-						{...(!isFirstImage ? { loading: "lazy", decoding: "async" } : {})}
-						{...(OPTIMIZE_IMAGES ? { quality: 85 } : {})}
-						{...(imageWidths ? { widths: imageWidths } : {})}
-						{...(imageSizes ? { sizes: imageSizes } : {})}
-						class="imagemedia notion-image"
-						format={
-							OPTIMIZE_IMAGES ? getImageComponentFormat(downloadedImage) : downloadedImage.format
-						}
-					/>
-				) : (
-					<img
-						class="imagemedia notion-image"
-						src={externalImageUrl}
-						loading={isFirstImage ? "eager" : "lazy"}
-						decoding={isFirstImage ? "sync" : "async"}
-						fetchpriority={isFirstImage ? "high" : undefined}
-						alt={altText}
-						width={externalImageDimensions ? externalImageDimensions.width : undefined}
-						height={externalImageDimensions ? externalImageDimensions.height : undefined}
-					/>
-				)}
-			</div>
-			<Caption richTexts={block.NImage!.Caption!} block={block} as="figcaption" />
-		</figure>
-	)
-}
+{(downloadedImage || externalImageUrl) && (
+	<figure
+		class:list={["notion-image-figure", { "webtrotion-wide-breakout": isWide }]}
+		id={setId ? block.Id : undefined}
+	>
+		<div class="notion-image-container">
+			{ENABLE_LIGHTBOX ? (
+				<a
+					data-type="image"
+					href={downloadedImage ? lightboxImageUrl : externalImageUrl}
+					class="mediaglightbox no-rss"
+					data-description={plainTextCaption}
+					aria-label={`Open image with alt ${plainTextCaption} in lightbox`}
+				>
+					{downloadedImage ? (
+						<Image
+							src={downloadedImage}
+							alt={altText}
+							priority={isFirstImage}
+							{...(!isFirstImage ? { loading: "lazy", decoding: "async" } : {})}
+							{...(OPTIMIZE_IMAGES ? { quality: 85 } : {})}
+							{...(imageWidths ? { widths: imageWidths } : {})}
+							{...(imageSizes ? { sizes: imageSizes } : {})}
+							class="imagemedia notion-image"
+							format={
+								OPTIMIZE_IMAGES ? getImageComponentFormat(downloadedImage) : downloadedImage.format
+							}
+						/>
+					) : (
+						<img
+							class="imagemedia notion-image"
+							loading={isFirstImage ? "eager" : "lazy"}
+							decoding={isFirstImage ? "sync" : "async"}
+							fetchpriority={isFirstImage ? "high" : undefined}
+							src={externalImageUrl}
+							alt={altText}
+							width={externalImageDimensions ? externalImageDimensions.width : undefined}
+							height={externalImageDimensions ? externalImageDimensions.height : undefined}
+						/>
+					)}
+				</a>
+			) : downloadedImage ? (
+				<Image
+					src={downloadedImage}
+					alt={altText}
+					priority={isFirstImage}
+					{...(!isFirstImage ? { loading: "lazy", decoding: "async" } : {})}
+					{...(OPTIMIZE_IMAGES ? { quality: 85 } : {})}
+					{...(imageWidths ? { widths: imageWidths } : {})}
+					{...(imageSizes ? { sizes: imageSizes } : {})}
+					class="imagemedia notion-image"
+					format={
+						OPTIMIZE_IMAGES ? getImageComponentFormat(downloadedImage) : downloadedImage.format
+					}
+				/>
+			) : (
+				<img
+					class="imagemedia notion-image"
+					src={externalImageUrl}
+					loading={isFirstImage ? "eager" : "lazy"}
+					decoding={isFirstImage ? "sync" : "async"}
+					fetchpriority={isFirstImage ? "high" : undefined}
+					alt={altText}
+					width={externalImageDimensions ? externalImageDimensions.width : undefined}
+					height={externalImageDimensions ? externalImageDimensions.height : undefined}
+				/>
+			)}
+		</div>
+		<Caption richTexts={block.NImage!.Caption!} block={block} as="figcaption" />
+	</figure>
+)}

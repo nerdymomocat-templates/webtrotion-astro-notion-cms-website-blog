@@ -138,25 +138,21 @@ if (showHeroBackground && post_full_preview.Cover?.Url) {
 	<FormattedDate date={post_full_preview.Date} class="post-card-date" />
 
 	<Tag class="font-bold">
-		{
-			external && (
-				<a href={postLink} target="_blank" rel="nofollow noopener" aria-label="Visit external site">
-					<Icon name={"external-link"} class="h-3.5 w-3.5" aria-hidden="true" />
-					Ext
-				</a>
-			)
-		}
-		{
-			post_full_preview.Pinned && (
-				<Icon
-					class="me-1 inline-block h-6 w-6"
-					name={"pin"}
-					aria-label="Pinned Post"
-					focusable="false"
-					fill="#D50B0D"
-				/>
-			)
-		}
+		{external && (
+			<a href={postLink} target="_blank" rel="nofollow noopener" aria-label="Visit external site">
+				<Icon name={"external-link"} class="h-3.5 w-3.5" aria-hidden="true" />
+				Ext
+			</a>
+		)}
+		{post_full_preview.Pinned && (
+			<Icon
+				class="me-1 inline-block h-6 w-6"
+				name={"pin"}
+				aria-label="Pinned Post"
+				focusable="false"
+				fill="#D50B0D"
+			/>
+		)}
 		<a
 			href={postLink}
 			class="site-page-link inline no-underline"
@@ -167,53 +163,45 @@ if (showHeroBackground && post_full_preview.Cover?.Url) {
 		</a>
 	</Tag>
 
-	{
-		withDesc && post_full_preview.Excerpt && (
-			<q class="line-clamp-3 block italic">{post_full_preview.Excerpt}</q>
-		)
-	}
+	{withDesc && post_full_preview.Excerpt && (
+		<q class="line-clamp-3 block italic">{post_full_preview.Excerpt}</q>
+	)}
 
-	{
-		post_full_preview.Tags && post_full_preview.Tags.length > 0 && (
-			<div class="mt-1 gap-2">
-				<Icon
-					class="me-1 inline-block h-4 w-4"
-					name={"tag-outline"}
-					aria-hidden="true"
-					focusable="false"
-				/>
-				{post_full_preview.Tags.map((tag: { name: string; color?: string }) => (
-					<>
-						<a
-							class={`notion-tag ${getNotionColorToTailwindColor(tag.color + "-background", true)}`}
-							aria-label={`View more blogs with the tag ${tag.name}`}
-							href={getNavLink("/tags/" + slugify(tag.name) + "/")}
-						>
-							{tag.name}
-						</a>{" "}
-					</>
-				))}
-			</div>
-		)
-	}
+	{post_full_preview.Tags && post_full_preview.Tags.length > 0 && (
+		<div class="mt-1 gap-2">
+			<Icon
+				class="me-1 inline-block h-4 w-4"
+				name={"tag-outline"}
+				aria-hidden="true"
+				focusable="false"
+			/>
+			{post_full_preview.Tags.map((tag: { name: string; color?: string }) => (
+				<>
+					<a
+						class={`notion-tag ${getNotionColorToTailwindColor(tag.color + "-background", true)}`}
+						aria-label={`View more blogs with the tag ${tag.name}`}
+						href={getNavLink("/tags/" + slugify(tag.name) + "/")}
+					>
+						{tag.name}
+					</a>{" "}
+				</>
+			))}
+		</div>
+	)}
 
-	{
-		post_full_preview.Authors !== undefined && (
-			<AuthorByline authors={post_full_preview.Authors} compact={true} />
-		)
-	}
+	{post_full_preview.Authors !== undefined && (
+		<AuthorByline authors={post_full_preview.Authors} compact={true} />
+	)}
 </HeroBackgroundCover>
-{
-	external ? null : (
-		<section
-			class="post-body post-preview-full-container"
-			data-html-type={shouldUseCache && cachedHtml ? "cached" : "new"}
-		>
-			{shouldUseCache && cachedHtml ? (
-				<div set:html={cachedHtml} />
-			) : (
-				blocks && <NotionBlocks blocks={blocks} />
-			)}
-		</section>
-	)
-}
+{external ? null : (
+	<section
+		class="post-body post-preview-full-container"
+		data-html-type={shouldUseCache && cachedHtml ? "cached" : "new"}
+	>
+		{shouldUseCache && cachedHtml ? (
+			<div set:html={cachedHtml} />
+		) : (
+			blocks && <NotionBlocks blocks={blocks} />
+		)}
+	</section>
+)}

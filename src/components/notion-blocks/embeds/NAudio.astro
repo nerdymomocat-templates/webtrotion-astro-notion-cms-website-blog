@@ -20,12 +20,10 @@ if (audio.External) {
 ---
 
 <div class="audio-elem p-2" id={setId ? block.Id : undefined}>
-	{
-		audioUrl && (
-			<audio class="max-w-full" controls src={audioUrl}>
-				Your browser does not support the audio element.
-			</audio>
-		)
-	}
+	{audioUrl && (
+		<audio class="max-w-full" controls src={audioUrl}>
+			Your browser does not support the audio element.
+		</audio>
+	)}
 	<Caption richTexts={audio.Caption!} block={block} />
 </div>

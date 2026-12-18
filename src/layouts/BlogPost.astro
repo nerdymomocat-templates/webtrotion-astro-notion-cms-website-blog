@@ -90,11 +90,9 @@ const metaAuthor = getMetaAuthor();
 				<slot />
 				{/* Post body content */}
 				<hr class="divider" />
-				{
-					INTERLINKED_CONTENT && (
-						<InterlinkedContentSection post={post} shouldUseCache={shouldUseCache} />
-					)
-				}
+				{INTERLINKED_CONTENT && (
+					<InterlinkedContentSection post={post} shouldUseCache={shouldUseCache} />
+				)}
 			</div>
 		</article>
 		{!!headings.length && <TOC headings={headings} />}
@@ -108,11 +106,9 @@ const metaAuthor = getMetaAuthor();
 	<button id="to-top-btn" class="to-top-btn" aria-label="Back to Top" data-show="false">
 		<Icon name={"to-top"} class="h-6 w-6" aria-label="Go Back to Top" stroke-linecap="round" />
 	</button>
-	{
-		showCopyMarkdownButton && (
-			<CopyMarkdownButton class="copy-floating-btn" buttonClass="justify-center" />
-		)
-	}
+	{showCopyMarkdownButton && (
+		<CopyMarkdownButton class="copy-floating-btn" buttonClass="justify-center" />
+	)}
 </BaseLayout>
 
 <script>

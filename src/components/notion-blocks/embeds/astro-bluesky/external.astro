@@ -15,14 +15,12 @@ const { compact } = Astro.props;
 	{!compact && thumb && <img src={thumb} alt={title} class="bsky-thumbnail" loading="lazy" />}
 	<div class="bsky-content">
 		<p class="bsky-domain">{domain}</p>
-		{
-			!compact && (
-				<>
-					<p class="bsky-title">{title}</p>
-					<p class="bsky-description">{description}</p>
-				</>
-			)
-		}
+		{!compact && (
+			<>
+				<p class="bsky-title">{title}</p>
+				<p class="bsky-description">{description}</p>
+			</>
+		)}
 	</div>
 </a>
 

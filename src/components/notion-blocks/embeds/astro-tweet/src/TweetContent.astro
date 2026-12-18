@@ -23,8 +23,6 @@ const tweet = id
 	: undefined;
 ---
 
-{
-	tweet && tweet.__typename != TWEET_TOMBSTONE ? (
-		<EmbeddedTweet tweet={tweet!} {...(components ? { components } : {})} />
-	) : null
-}
+{tweet && tweet.__typename != TWEET_TOMBSTONE ? (
+	<EmbeddedTweet tweet={tweet!} {...(components ? { components } : {})} />
+) : null}

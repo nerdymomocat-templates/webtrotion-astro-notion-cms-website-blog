@@ -38,32 +38,30 @@ const youtubeVidIdTitle = isThisYoutubeURL ? await parseYouTubeVideoIdTitle(url!
 	class:list={["video relative", { "webtrotion-wide-breakout": isWide }]}
 	id={setId ? block.Id : undefined}
 >
-	{
-		videoUrl &&
-			(url ? (
-				isThisYoutubeURL ? (
-					<YouTube title={youtubeVidIdTitle[1]!} videoId={youtubeVidIdTitle[0]!} />
-				) : (
-					<EmbedGeneric url={url} caption={plainTextCaption} />
-				)
+	{videoUrl &&
+		(url ? (
+			isThisYoutubeURL ? (
+				<YouTube title={youtubeVidIdTitle[1]!} videoId={youtubeVidIdTitle[0]!} />
 			) : (
-				<>
-					{ENABLE_LIGHTBOX && (
-						<a
-							href={videoUrl}
-							class="mediaglightbox no-rss media-expand-icon top-4 right-4"
-							data-description={plainTextCaption}
-							aria-label="Click to expand"
-						>
-							<Icon name={"expand"} class="inline h-6 w-6" aria-hidden="true" />
-						</a>
-					)}
-					<video class="embed-media-box" preload="metadata" muted controls>
-						<source src={videoUrl} type="video/mp4" />
-						Your browser does not support the video tag.
-					</video>
-				</>
-			))
-	}
+				<EmbedGeneric url={url} caption={plainTextCaption} />
+			)
+		) : (
+			<>
+				{ENABLE_LIGHTBOX && (
+					<a
+						href={videoUrl}
+						class="mediaglightbox no-rss media-expand-icon top-4 right-4"
+						data-description={plainTextCaption}
+						aria-label="Click to expand"
+					>
+						<Icon name={"expand"} class="inline h-6 w-6" aria-hidden="true" />
+					</a>
+				)}
+				<video class="embed-media-box" preload="metadata" muted controls>
+					<source src={videoUrl} type="video/mp4" />
+					Your browser does not support the video tag.
+				</video>
+			</>
+		))}
 	<Caption richTexts={video.Caption!} block={block} />
 </div>

@@ -16,18 +16,16 @@ const isBackgroundColor = !isDefaultColor && colorAnnotation.includes("_backgrou
 const isTextColor = !isDefaultColor && !colorAnnotation.includes("_background");
 ---
 
-{
-	richText.Annotation.Code ? (
-		<code
-			class:list={[
-				"annotation-code",
-				{ "bg-default": !isBackgroundColor },
-				{ "text-default": !isTextColor },
-			]}
-		>
-			<slot />
-		</code>
-	) : (
+{richText.Annotation.Code ? (
+	<code
+		class:list={[
+			"annotation-code",
+			{ "bg-default": !isBackgroundColor },
+			{ "text-default": !isTextColor },
+		]}
+	>
 		<slot />
-	)
-}
+	</code>
+) : (
+	<slot />
+)}

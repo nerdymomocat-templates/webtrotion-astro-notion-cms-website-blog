@@ -35,10 +35,8 @@ if (typeof finalSvgProps["aria-hidden"] === "string") {
 }
 ---
 
-{
-	path && (
-		<svg {...finalSvgProps}>
-			<path {...finalPathProps} />
-		</svg>
-	)
-}
+{path && (
+	<svg {...finalSvgProps}>
+		<path {...finalPathProps} />
+	</svg>
+)}

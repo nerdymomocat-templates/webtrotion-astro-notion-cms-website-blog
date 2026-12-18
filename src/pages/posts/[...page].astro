@@ -55,59 +55,55 @@ const paginationProps = {
 	<h1 class="title mb-6">Posts</h1>
 	<div class="listing-grid">
 		<section aria-label="Blog post list" class="col-span-3 print:col-span-full">
-			{
-				LISTING_VIEW === "gallery" ? (
-					<div class="gallery-grid">
-						{page.data.map((post) => (
-							<PostCardGallery post={post} as="h2" />
-						))}
-					</div>
-				) : (
-					<ul class="space-y-4 text-start">
-						{page.data.map((post) => (
-							<li class="post-list-item">
-								<PostPreview post={post} as="h2" withDesc />
-							</li>
-						))}
-					</ul>
-				)
-			}
+			{LISTING_VIEW === "gallery" ? (
+				<div class="gallery-grid">
+					{page.data.map((post) => (
+						<PostCardGallery post={post} as="h2" />
+					))}
+				</div>
+			) : (
+				<ul class="space-y-4 text-start">
+					{page.data.map((post) => (
+						<li class="post-list-item">
+							<PostPreview post={post} as="h2" withDesc />
+						</li>
+					))}
+				</ul>
+			)}
 			<Pagination {...paginationProps} />
 		</section>
-		{
-			!!uniqueTags.length && (
-				<aside class="col-span-3 sm:col-span-1 print:hidden">
-					<h2 class="listing-section-heading">
-						<Icon class="h-6 w-6" name={"tag-multiple"} aria-hidden="true" focusable="false" />
-						Tags
-					</h2>
-					<ul class="flex flex-wrap gap-2">
-						{uniqueTags.map((tag) => (
-							<li>
-								<a
-									class={`flex items-center justify-center rounded-lg px-2 ${getNotionColorToTailwindColor(
-										tag.color + "-background",
-										true,
-									)}`}
-									href={getNavLink("/tags/" + slugify(tag.name) + "/")}
-									aria-label={`View all posts with the tag: ${tag.name}`}
-								>
-									{tag.name}
-									<span class="ml-2 rounded-sm bg-gray-100 px-1 text-xs text-rose-800 dark:bg-gray-800 dark:text-rose-300">
-										{tag.count}
-									</span>
-								</a>
-							</li>
-						))}
-					</ul>
-					<span class="mt-4 block sm:text-end">
-						<a class="view-all-link" href={getNavLink("/tags/")} aria-label="View all tags">
-							View all
-							<Icon class="h-4 w-4" name={"next"} aria-hidden="true" focusable="false" />
-						</a>
-					</span>
-				</aside>
-			)
-		}
+		{!!uniqueTags.length && (
+			<aside class="col-span-3 sm:col-span-1 print:hidden">
+				<h2 class="listing-section-heading">
+					<Icon class="h-6 w-6" name={"tag-multiple"} aria-hidden="true" focusable="false" />
+					Tags
+				</h2>
+				<ul class="flex flex-wrap gap-2">
+					{uniqueTags.map((tag) => (
+						<li>
+							<a
+								class={`flex items-center justify-center rounded-lg px-2 ${getNotionColorToTailwindColor(
+									tag.color + "-background",
+									true,
+								)}`}
+								href={getNavLink("/tags/" + slugify(tag.name) + "/")}
+								aria-label={`View all posts with the tag: ${tag.name}`}
+							>
+								{tag.name}
+								<span class="ml-2 rounded-sm bg-gray-100 px-1 text-xs text-rose-800 dark:bg-gray-800 dark:text-rose-300">
+									{tag.count}
+								</span>
+							</a>
+						</li>
+					))}
+				</ul>
+				<span class="mt-4 block sm:text-end">
+					<a class="view-all-link" href={getNavLink("/tags/")} aria-label="View all tags">
+						View all
+						<Icon class="h-4 w-4" name={"next"} aria-hidden="true" focusable="false" />
+					</a>
+				</span>
+			</aside>
+		)}
 	</div>
 </PageLayout>

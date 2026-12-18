@@ -65,11 +65,9 @@ if (showHeroBackground && post.Cover?.Url) {
 }
 ---
 
-{
-	showHeroBackground && coverPlaceholderUrl && (
-		<link rel="preload" as="image" href={coverPlaceholderUrl} fetchpriority="high" />
-	)
-}
+{showHeroBackground && coverPlaceholderUrl && (
+	<link rel="preload" as="image" href={coverPlaceholderUrl} fetchpriority="high" />
+)}
 
 <HeroBackgroundCover
 	enableBackground={showHeroBackground}
@@ -90,45 +88,37 @@ if (showHeroBackground && post.Cover?.Url) {
 		<p class="font-semibold">
 			<FormattedDate date={post.Date} dateTimeOptions={dateTimeOptions} />
 		</p>
-		{
-			post.Date && post.LastUpdatedDate && areDifferentDates(post.Date, post.LastUpdatedDate) && (
-				<span class="bg-quote/10 text-quote rounded-lg p-1">
-					{"Last Updated:"}
-					<FormattedDate
-						class="ms-1"
-						date={post.LastUpdatedDate}
-						dateTimeOptions={dateTimeOptions}
-					/>
-				</span>
-			)
-		}
+		{post.Date && post.LastUpdatedDate && areDifferentDates(post.Date, post.LastUpdatedDate) && (
+			<span class="bg-quote/10 text-quote rounded-lg p-1">
+				{"Last Updated:"}
+				<FormattedDate class="ms-1" date={post.LastUpdatedDate} dateTimeOptions={dateTimeOptions} />
+			</span>
+		)}
 	</div>
-	{
-		post.Tags && post.Tags.length > 0 && (
-			<div class="mt-2">
-				<Icon
-					class="me-1 inline-block h-4 w-4"
-					name={"tag-outline"}
-					aria-hidden="true"
-					focusable="false"
-				/>
-				{post.Tags.map((tag) => (
-					<>
-						<a
-							class={`mt-1 inline-block rounded-lg px-2 ${getNotionColorToTailwindColor(
-								tag.color + "-background",
-								true,
-							)}`}
-							aria-label={`View more blogs with the tag ${tag.name}`}
-							href={getNavLink("/tags/" + slugify(tag.name) + "/")}
-							data-pagefind-filter="tags"
-						>
-							{tag.name}
-						</a>{" "}
-					</>
-				))}
-			</div>
-		)
-	}
+	{post.Tags && post.Tags.length > 0 && (
+		<div class="mt-2">
+			<Icon
+				class="me-1 inline-block h-4 w-4"
+				name={"tag-outline"}
+				aria-hidden="true"
+				focusable="false"
+			/>
+			{post.Tags.map((tag) => (
+				<>
+					<a
+						class={`mt-1 inline-block rounded-lg px-2 ${getNotionColorToTailwindColor(
+							tag.color + "-background",
+							true,
+						)}`}
+						aria-label={`View more blogs with the tag ${tag.name}`}
+						href={getNavLink("/tags/" + slugify(tag.name) + "/")}
+						data-pagefind-filter="tags"
+					>
+						{tag.name}
+					</a>{" "}
+				</>
+			))}
+		</div>
+	)}
 </HeroBackgroundCover>
 <hr class="divider bg-accent/30 mx-auto my-4 h-1 w-full rounded-sm border-none" />

@@ -24,43 +24,41 @@ interface Props {
 const { embed, postUrl, compact } = Astro.props;
 ---
 
-{
-	embed
-		? (() => {
-				const record = (embed as { record?: unknown }).record;
-				if (AppBskyEmbedRecordWithMedia.isView(embed)) {
-					return (
-						<div class="bsky-record-with-media">
-							<Astro.self embed={embed.media as EmbedView} postUrl={postUrl} compact={compact} />
-							<QuoteEmbed embed={embed.record} />
-						</div>
-					);
-				} else if (AppBskyEmbedExternal.isView(embed)) {
-					return <External embed={embed} compact={compact} />;
-				} else if (AppBskyEmbedImages.isView(embed)) {
-					return (
-						<a href={postUrl} target="_blank" rel="noopener noreferrer">
-							<ImageGrid images={embed.images} />
-						</a>
-					);
-				} else if (AppBskyEmbedVideo.isView(embed)) {
-					return (
-						<a href={postUrl} target="_blank" rel="noopener noreferrer">
-							<VideoThumbnail thumbnail={embed.thumbnail} aspectRatio={embed.aspectRatio} />
-						</a>
-					);
-				} else if (record && AppBskyGraphDefs.isStarterPackViewBasic(record)) {
-					return <StarterPack record={record as any} />;
-				} else if (record && AppBskyGraphDefs.isListView(record)) {
-					return <List record={record as any} />;
-				} else if (AppBskyEmbedRecord.isView(embed)) {
-					return <QuoteEmbed embed={embed} />;
-				} else {
-					return embed?.$type || null;
-				}
-			})()
-		: null
-}
+{embed
+	? (() => {
+			const record = (embed as { record?: unknown }).record;
+			if (AppBskyEmbedRecordWithMedia.isView(embed)) {
+				return (
+					<div class="bsky-record-with-media">
+						<Astro.self embed={embed.media as EmbedView} postUrl={postUrl} compact={compact} />
+						<QuoteEmbed embed={embed.record} />
+					</div>
+				);
+			} else if (AppBskyEmbedExternal.isView(embed)) {
+				return <External embed={embed} compact={compact} />;
+			} else if (AppBskyEmbedImages.isView(embed)) {
+				return (
+					<a href={postUrl} target="_blank" rel="noopener noreferrer">
+						<ImageGrid images={embed.images} />
+					</a>
+				);
+			} else if (AppBskyEmbedVideo.isView(embed)) {
+				return (
+					<a href={postUrl} target="_blank" rel="noopener noreferrer">
+						<VideoThumbnail thumbnail={embed.thumbnail} aspectRatio={embed.aspectRatio} />
+					</a>
+				);
+			} else if (record && AppBskyGraphDefs.isStarterPackViewBasic(record)) {
+				return <StarterPack record={record as any} />;
+			} else if (record && AppBskyGraphDefs.isListView(record)) {
+				return <List record={record as any} />;
+			} else if (AppBskyEmbedRecord.isView(embed)) {
+				return <QuoteEmbed embed={embed} />;
+			} else {
+				return embed?.$type || null;
+			}
+		})()
+	: null}
 <style>
 	.bsky-record-with-media {
 		display: flex;

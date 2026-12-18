@@ -43,16 +43,12 @@ const {
 		<script src="../scripts/print.ts"></script>
 		{ENABLE_LIGHTBOX && <script src="../scripts/lightbox.ts" />}
 		<script src="../scripts/popover.ts"></script>
-		{
-			((adjustedFootnotesConfig &&
-				adjustedFootnotesConfig["in-page-footnotes-settings"]?.[
+		{((adjustedFootnotesConfig &&
+			adjustedFootnotesConfig["in-page-footnotes-settings"]?.["show-in-margin-on-large-screens"]) ||
+			(BIBTEX_CITATIONS_ENABLED &&
+				CITATIONS?.["extract-and-process-bibtex-citations"]?.[
 					"show-in-margin-on-large-screens"
-				]) ||
-				(BIBTEX_CITATIONS_ENABLED &&
-					CITATIONS?.["extract-and-process-bibtex-citations"]?.[
-						"show-in-margin-on-large-screens"
-					])) && <script src="../scripts/margin-notes.ts" />
-		}
+				])) && <script src="../scripts/margin-notes.ts" />}
 		<script src="../scripts/datatables.ts"></script>
 		<script src="../scripts/post-interactions.ts"></script>
 		<script>

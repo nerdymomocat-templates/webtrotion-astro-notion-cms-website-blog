@@ -18,7 +18,5 @@ const formattedDate = getFormattedDateWithTime(createdAt);
 	rel="noopener noreferrer"
 	aria-label={formattedDate}
 >
-	<time datetime={createdAt?.toISOString()}>
-		{formattedDate}
-	</time>
+	<time datetime={createdAt?.toISOString()}>{formattedDate}</time>
 </a>

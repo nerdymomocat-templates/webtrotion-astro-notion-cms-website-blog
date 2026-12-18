@@ -101,72 +101,70 @@ const bookmarkURLs = blocks
 const bookmarkURLMap = await buildURLToHTMLMap(bookmarkURLs);
 ---
 
-{
-	blocks.map((block: interfaces.Block) => {
-		switch (block.Type) {
-			case "paragraph":
-				return <Paragraph block={block} renderChildren={renderChildren} setId={setId} />;
-			case "heading_1":
-				return <Heading1 block={block} renderChildren={renderChildren} setId={setId} />;
-			case "heading_2":
-				return <Heading2 block={block} renderChildren={renderChildren} setId={setId} />;
-			case "heading_3":
-				return <Heading3 block={block} renderChildren={renderChildren} setId={setId} />;
-			case "heading_4":
-				return <Heading4 block={block} renderChildren={renderChildren} setId={setId} />;
-			case "table_of_contents":
-				return <TableOfContents block={block} setId={setId} />;
-			case "image":
-				return <NImage block={block} setId={setId} />;
-			case "video":
-				return <Video block={block} setId={setId} />;
-			case "audio":
-				return <NAudio block={block} setId={setId} />;
-			case "code":
-				return <NCode block={block} setId={setId} />;
-			case "quote":
-				return <Quote block={block} renderChildren={renderChildren} setId={setId} />;
-			case "equation":
-				return <Equation block={block} setId={setId} />;
-			case "callout":
-				return <Callout block={block} renderChildren={renderChildren} setId={setId} />;
-			case "embed":
-				return <Embed block={block} urlMap={bookmarkURLMap} setId={setId} />;
-			case "bookmark":
-			case "link_preview":
-				return <Bookmark block={block} urlMap={bookmarkURLMap} setId={setId} />;
-			case "divider":
-				return <Divider />;
-			case "table":
-				return <Table block={block} setId={setId} />;
-			case "column_list":
-				return <ColumnList block={block} renderChildren={renderChildren} setId={setId} />;
-			case "bulleted_list":
-				return <BulletedListItems block={block} renderChildren={renderChildren} setId={setId} />;
-			case "numbered_list":
-				return (
-					<NumberedListItems
-						block={block}
-						level={level}
-						renderChildren={renderChildren}
-						setId={setId}
-					/>
-				);
-			case "to_do_list":
-				return <ToDo block={block} renderChildren={renderChildren} setId={setId} />;
-			case "synced_block":
-				return <SyncedBlock block={block} renderChildren={renderChildren} setId={setId} />;
-			case "tab":
-				return <Tab block={block} renderChildren={renderChildren} setId={setId} />;
-			case "toggle":
-				return <Toggle block={block} renderChildren={renderChildren} setId={setId} />;
-			case "file":
-				return <File block={block} setId={setId} />;
-			case "link_to_page":
-				return <LinkToPage block={block} setId={setId} />;
-			case "mdx_snippet":
-				return <MdxSnippetRenderer block={block} />;
-		}
-		return null;
-	})
-}
+{blocks.map((block: interfaces.Block) => {
+	switch (block.Type) {
+		case "paragraph":
+			return <Paragraph block={block} renderChildren={renderChildren} setId={setId} />;
+		case "heading_1":
+			return <Heading1 block={block} renderChildren={renderChildren} setId={setId} />;
+		case "heading_2":
+			return <Heading2 block={block} renderChildren={renderChildren} setId={setId} />;
+		case "heading_3":
+			return <Heading3 block={block} renderChildren={renderChildren} setId={setId} />;
+		case "heading_4":
+			return <Heading4 block={block} renderChildren={renderChildren} setId={setId} />;
+		case "table_of_contents":
+			return <TableOfContents block={block} setId={setId} />;
+		case "image":
+			return <NImage block={block} setId={setId} />;
+		case "video":
+			return <Video block={block} setId={setId} />;
+		case "audio":
+			return <NAudio block={block} setId={setId} />;
+		case "code":
+			return <NCode block={block} setId={setId} />;
+		case "quote":
+			return <Quote block={block} renderChildren={renderChildren} setId={setId} />;
+		case "equation":
+			return <Equation block={block} setId={setId} />;
+		case "callout":
+			return <Callout block={block} renderChildren={renderChildren} setId={setId} />;
+		case "embed":
+			return <Embed block={block} urlMap={bookmarkURLMap} setId={setId} />;
+		case "bookmark":
+		case "link_preview":
+			return <Bookmark block={block} urlMap={bookmarkURLMap} setId={setId} />;
+		case "divider":
+			return <Divider />;
+		case "table":
+			return <Table block={block} setId={setId} />;
+		case "column_list":
+			return <ColumnList block={block} renderChildren={renderChildren} setId={setId} />;
+		case "bulleted_list":
+			return <BulletedListItems block={block} renderChildren={renderChildren} setId={setId} />;
+		case "numbered_list":
+			return (
+				<NumberedListItems
+					block={block}
+					level={level}
+					renderChildren={renderChildren}
+					setId={setId}
+				/>
+			);
+		case "to_do_list":
+			return <ToDo block={block} renderChildren={renderChildren} setId={setId} />;
+		case "synced_block":
+			return <SyncedBlock block={block} renderChildren={renderChildren} setId={setId} />;
+		case "tab":
+			return <Tab block={block} renderChildren={renderChildren} setId={setId} />;
+		case "toggle":
+			return <Toggle block={block} renderChildren={renderChildren} setId={setId} />;
+		case "file":
+			return <File block={block} setId={setId} />;
+		case "link_to_page":
+			return <LinkToPage block={block} setId={setId} />;
+		case "mdx_snippet":
+			return <MdxSnippetRenderer block={block} />;
+	}
+	return null;
+})}

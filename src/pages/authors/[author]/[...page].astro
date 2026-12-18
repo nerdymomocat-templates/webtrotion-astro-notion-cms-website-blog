@@ -122,69 +122,59 @@ const paginationProps = {
 
 <PageLayout meta={meta}>
 	<div class="mb-6 flex items-start gap-4">
-		{
-			authorPhoto && (
-				<img
-					src={authorPhoto}
-					alt={`${authorName}'s avatar`}
-					class="h-20 w-20 flex-shrink-0 rounded-full object-cover"
-					loading="lazy"
-				/>
-			)
-		}
+		{authorPhoto && (
+			<img
+				src={authorPhoto}
+				alt={`${authorName}'s avatar`}
+				class="h-20 w-20 flex-shrink-0 rounded-full object-cover"
+				loading="lazy"
+			/>
+		)}
 		<div class="flex-1">
 			<h1 class="title mb-0 flex max-w-full items-center">
 				<span
 					class={`flex items-center gap-2 rounded-lg px-2 py-1 ${getNotionColorToTailwindColor(color + "-background", true)} `}
 				>
-					{
-						!authorPhoto && (
-							<Icon class="inline h-6 w-6" name={"author"} aria-hidden="true" focusable="false" />
-						)
-					}
+					{!authorPhoto && (
+						<Icon class="inline h-6 w-6" name={"author"} aria-hidden="true" focusable="false" />
+					)}
 					{authorName}
-					<span class="count-badge text-base">
-						{count}
-					</span>
+					<span class="count-badge text-base">{count}</span>
 				</span>
 			</h1>
 			{bio && <q class="mt-3 block italic">{bio}</q>}
-			{
-				authorUrl && (
-					<div class="mt-3">
-						<a
-							href={authorUrl}
-							target="_blank"
-							rel="noopener noreferrer"
-							class="text-link decoration-accent-2/40 hover:decoration-accent-2/80 inline-flex items-center gap-1.5 text-base font-medium underline decoration-solid decoration-from-font underline-offset-2 transition-colors hover:font-semibold"
-						>
-							<span>Visit {authorName}'s website</span>
-							<Icon class="h-4 w-4" name={"external-link"} aria-hidden="true" focusable="false" />
-						</a>
-					</div>
-				)
-			}
+			{authorUrl && (
+				<div class="mt-3">
+					<a
+						href={authorUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="text-link decoration-accent-2/40 hover:decoration-accent-2/80 inline-flex items-center gap-1.5 text-base font-medium underline decoration-solid decoration-from-font underline-offset-2 transition-colors hover:font-semibold"
+					>
+						<span>Visit {authorName}'s website</span>
+						<Icon class="h-4 w-4" name={"external-link"} aria-hidden="true" focusable="false" />
+					</a>
+				</div>
+			)}
 		</div>
 	</div>
 
 	<section aria-label="Blog post list">
-		{
-			LISTING_VIEW === "gallery" ? (
-				<div class="gallery-grid">
-					{page.data.map((p) => (
-						<PostCardGallery post={p} as="h2" />
-					))}
-				</div>
-			) : (
-				<ul class="space-y-4">
-					{page.data.map((p) => (
-						<li class="post-list-item">
-							<PostPreview post={p} as="h2" withDesc />
-						</li>
-					))}
-				</ul>
-			)
-		}
+		{LISTING_VIEW === "gallery" ? (
+			<div class="gallery-grid">
+				{page.data.map((p) => (
+					<PostCardGallery post={p} as="h2" />
+				))}
+			</div>
+		) : (
+			<ul class="space-y-4">
+				{page.data.map((p) => (
+					<li class="post-list-item">
+						<PostPreview post={p} as="h2" withDesc />
+					</li>
+				))}
+			</ul>
+		)}
 		<Pagination {...paginationProps} />
 	</section>
 </PageLayout>

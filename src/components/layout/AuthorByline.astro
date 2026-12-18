@@ -62,42 +62,40 @@ const getAuthorLinkInfo = (author: AuthorProperty) => {
 };
 ---
 
-{
-	shouldRender && (
-		<div class:list={["flex flex-wrap items-center gap-1", className]}>
-			<span class={compact ? "text-xs" : "text-sm"}>By</span>
-			{effectiveAuthors.map((author, index) => {
-				const linkInfo = getAuthorLinkInfo(author);
+{shouldRender && (
+	<div class:list={["flex flex-wrap items-center gap-1", className]}>
+		<span class={compact ? "text-xs" : "text-sm"}>By</span>
+		{effectiveAuthors.map((author, index) => {
+			const linkInfo = getAuthorLinkInfo(author);
 
-				return (
-					<span class="inline-flex items-center gap-1">
-						{linkInfo.showExternalIcon && (
-							<a
-								href={linkInfo.externalUrl}
-								class="author-icon-link"
-								title={`Visit ${author.name}'s website`}
-								aria-label={`Visit ${author.name}'s website`}
-								target="_blank"
-								rel="noopener noreferrer"
-							>
-								<Icon class={compact ? "h-3 w-3" : "h-4 w-4"} name="author" />
-							</a>
-						)}
-						{linkInfo.nameLink ? (
-							<a
-								href={linkInfo.nameLink}
-								class:list={["author-name-link", compact ? "text-xs" : "text-sm"]}
-								title={`View posts by ${author.name}`}
-							>
-								{author.name}
-							</a>
-						) : (
-							<span class={compact ? "text-xs" : "text-sm"}>{author.name}</span>
-						)}
-						{index < effectiveAuthors.length - 1 && <span>,</span>}
-					</span>
-				);
-			})}
-		</div>
-	)
-}
+			return (
+				<span class="inline-flex items-center gap-1">
+					{linkInfo.showExternalIcon && (
+						<a
+							href={linkInfo.externalUrl}
+							class="author-icon-link"
+							title={`Visit ${author.name}'s website`}
+							aria-label={`Visit ${author.name}'s website`}
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							<Icon class={compact ? "h-3 w-3" : "h-4 w-4"} name="author" />
+						</a>
+					)}
+					{linkInfo.nameLink ? (
+						<a
+							href={linkInfo.nameLink}
+							class:list={["author-name-link", compact ? "text-xs" : "text-sm"]}
+							title={`View posts by ${author.name}`}
+						>
+							{author.name}
+						</a>
+					) : (
+						<span class={compact ? "text-xs" : "text-sm"}>{author.name}</span>
+					)}
+					{index < effectiveAuthors.length - 1 && <span>,</span>}
+				</span>
+			);
+		})}
+	</div>
+)}

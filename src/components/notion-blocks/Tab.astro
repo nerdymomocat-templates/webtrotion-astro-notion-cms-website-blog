@@ -18,78 +18,76 @@ const tabItems = (block.Tab?.Children ?? []).filter(
 const baseId = `notion-tab-${block.Id}`;
 ---
 
-{
-	tabItems.length > 0 && (
+{tabItems.length > 0 && (
+	<div
+		class="notion-tab-block"
+		id={setId ? block.Id : undefined}
+		data-notion-tab-block
+		data-initial-tab="0"
+	>
 		<div
-			class="notion-tab-block"
-			id={setId ? block.Id : undefined}
-			data-notion-tab-block
-			data-initial-tab="0"
+			class="notion-tab-header"
+			data-tab-header
+			data-can-scroll-left="false"
+			data-can-scroll-right="false"
 		>
-			<div
-				class="notion-tab-header"
-				data-tab-header
-				data-can-scroll-left="false"
-				data-can-scroll-right="false"
-			>
-				<div class="notion-tab-edge notion-tab-edge-left" aria-hidden="true" />
-				<div class="notion-tab-edge notion-tab-edge-right" aria-hidden="true" />
-				<div class="notion-tab-list" role="tablist" aria-label="Tab block" data-tab-list>
-					{tabItems.map((tabItem, index) => {
-						const tabId = `${baseId}-tab-${tabItem.Id}`;
-						const panelId = `${baseId}-panel-${tabItem.Id}`;
-						const isActive = index === 0;
-
-						return (
-							<button
-								type="button"
-								role="tab"
-								id={tabId}
-								aria-controls={renderChildren ? panelId : undefined}
-								aria-selected={isActive ? "true" : "false"}
-								tabindex={isActive ? "0" : "-1"}
-								class:list={["notion-tab-button", { "is-active": isActive }]}
-								data-tab-index={index}
-							>
-								<span class="notion-tab-button-text">
-									{tabItem.Paragraph?.RichTexts.map((richText: interfaces.RichText) => (
-										<RichText richText={richText} blockID={tabItem.Id} block={tabItem} />
-									))}
-								</span>
-							</button>
-						);
-					})}
-				</div>
-			</div>
-
-			{renderChildren &&
-				tabItems.map((tabItem, index) => {
+			<div class="notion-tab-edge notion-tab-edge-left" aria-hidden="true" />
+			<div class="notion-tab-edge notion-tab-edge-right" aria-hidden="true" />
+			<div class="notion-tab-list" role="tablist" aria-label="Tab block" data-tab-list>
+				{tabItems.map((tabItem, index) => {
 					const tabId = `${baseId}-tab-${tabItem.Id}`;
 					const panelId = `${baseId}-panel-${tabItem.Id}`;
 					const isActive = index === 0;
 
 					return (
-						<div
-							role="tabpanel"
-							id={panelId}
-							aria-labelledby={tabId}
-							class="notion-tab-panel"
-							data-tab-panel
-							hidden={!isActive}
+						<button
+							type="button"
+							role="tab"
+							id={tabId}
+							aria-controls={renderChildren ? panelId : undefined}
+							aria-selected={isActive ? "true" : "false"}
+							tabindex={isActive ? "0" : "-1"}
+							class:list={["notion-tab-button", { "is-active": isActive }]}
+							data-tab-index={index}
 						>
-							{tabItem.Paragraph?.Children && (
-								<NotionBlocks
-									blocks={tabItem.Paragraph.Children}
-									renderChildren={renderChildren}
-									setId={setId}
-								/>
-							)}
-						</div>
+							<span class="notion-tab-button-text">
+								{tabItem.Paragraph?.RichTexts.map((richText: interfaces.RichText) => (
+									<RichText richText={richText} blockID={tabItem.Id} block={tabItem} />
+								))}
+							</span>
+						</button>
 					);
 				})}
+			</div>
 		</div>
-	)
-}
+
+		{renderChildren &&
+			tabItems.map((tabItem, index) => {
+				const tabId = `${baseId}-tab-${tabItem.Id}`;
+				const panelId = `${baseId}-panel-${tabItem.Id}`;
+				const isActive = index === 0;
+
+				return (
+					<div
+						role="tabpanel"
+						id={panelId}
+						aria-labelledby={tabId}
+						class="notion-tab-panel"
+						data-tab-panel
+						hidden={!isActive}
+					>
+						{tabItem.Paragraph?.Children && (
+							<NotionBlocks
+								blocks={tabItem.Paragraph.Children}
+								renderChildren={renderChildren}
+								setId={setId}
+							/>
+						)}
+					</div>
+				);
+			})}
+	</div>
+)}
 
 <script>
 	interface Window {

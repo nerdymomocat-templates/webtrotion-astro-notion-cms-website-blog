@@ -51,20 +51,27 @@ const entries = feedPosts.map((post) => {
 				<p>
 					📫 <strong>Subscribe to this RSS feed</strong> to stay updated with the latest content!
 				</p>
-				<p>🔗 Home Link: <a href={homeUrl}>{homeUrl}</a></p>
 				<p>
-					🔗 Feed URL: <button
+					🔗 Home Link: <a href={homeUrl}>{homeUrl}</a>
+				</p>
+				<p>
+					🔗 Feed URL:{" "}
+					<button
 						type="button"
 						id="feed-url"
 						aria-label="Copy RSS feed URL"
-						title="Click to copy feed URL">{feedUrl}</button
+						title="Click to copy feed URL"
 					>
-					<button class="copy-button" type="button" id="copy-button" aria-label="Copy feed URL"
-						>📋</button
-					>
+						{feedUrl}
+					</button>
+					<button class="copy-button" type="button" id="copy-button" aria-label="Copy feed URL">
+						📋
+					</button>
 					<span class="copy-status" id="copy-status" role="status"></span>
 				</p>
-				<p>🕒 Last Updated: <span id="feed-last-updated">{new Date().toUTCString()}</span></p>
+				<p>
+					🕒 Last Updated: <span id="feed-last-updated">{new Date().toUTCString()}</span>
+				</p>
 				{AUTHOR && <p>✍️ Author: {AUTHOR}</p>}
 			</div>
 		</div>

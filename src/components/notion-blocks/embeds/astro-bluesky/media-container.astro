@@ -13,7 +13,7 @@ const { aspectRatio, onClick, className = "" } = Astro.props;
 	style={{
 		aspectRatio: aspectRatio ? `${aspectRatio.width}/${aspectRatio.height}` : undefined,
 	}}
-	{...onClick ? { onClick } : {}}
+	{...(onClick ? { onClick } : {})}
 >
 	<slot />
 </div>

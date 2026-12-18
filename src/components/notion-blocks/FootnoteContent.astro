@@ -16,78 +16,72 @@ export interface Props {
 const { content, sourceBlockId, sourceBlock } = Astro.props;
 ---
 
-{
-	content.Type === "rich_text" && content.RichTexts && (
-		<div>
-			{content.RichTexts.map((rt) => (
-				<RichText richText={rt} blockID={sourceBlockId} block={sourceBlock} />
-			))}
-		</div>
-	)
-}
-{
-	content.Type === "blocks" && content.Blocks && (
-		<NotionBlocks blocks={content.Blocks} renderChildren={true} setId={false} />
-	)
-}
-{
-	content.Type === "comment" && content.RichTexts && (
-		<div>
-			{content.RichTexts.map((rt) => (
-				<RichText richText={rt} blockID={sourceBlockId} block={sourceBlock} />
-			))}
-			{content.CommentAttachments && content.CommentAttachments.length > 0 && (
-				<div class="mt-2 space-y-1">
-					{content.CommentAttachments.map((attachment) => {
-						const fileObject: FileObject = {
-							Type: "file",
-							Url: attachment.Url,
-							ExpiryTime: attachment.ExpiryTime,
-						};
+{content.Type === "rich_text" && content.RichTexts && (
+	<div>
+		{content.RichTexts.map((rt) => (
+			<RichText richText={rt} blockID={sourceBlockId} block={sourceBlock} />
+		))}
+	</div>
+)}
+{content.Type === "blocks" && content.Blocks && (
+	<NotionBlocks blocks={content.Blocks} renderChildren={true} setId={false} />
+)}
+{content.Type === "comment" && content.RichTexts && (
+	<div>
+		{content.RichTexts.map((rt) => (
+			<RichText richText={rt} blockID={sourceBlockId} block={sourceBlock} />
+		))}
+		{content.CommentAttachments && content.CommentAttachments.length > 0 && (
+			<div class="mt-2 space-y-1">
+				{content.CommentAttachments.map((attachment) => {
+					const fileObject: FileObject = {
+						Type: "file",
+						Url: attachment.Url,
+						ExpiryTime: attachment.ExpiryTime,
+					};
 
-						let syntheticBlock: BlockType;
+					let syntheticBlock: BlockType;
 
-						switch (attachment.Category) {
-							case "image":
-								syntheticBlock = {
-									Type: "image",
-									Id: "",
-									HasChildren: false,
-									NImage: { Type: "file", Caption: [], File: fileObject },
-									LastUpdatedTimeStamp: new Date(),
-								};
-								return <NImage block={syntheticBlock} />;
-							case "video":
-								syntheticBlock = {
-									Type: "video",
-									Id: "",
-									HasChildren: false,
-									Video: { Type: "file", Caption: [], File: fileObject },
-									LastUpdatedTimeStamp: new Date(),
-								};
-								return <Video block={syntheticBlock} />;
-							case "audio":
-								syntheticBlock = {
-									Type: "audio",
-									Id: "",
-									HasChildren: false,
-									NAudio: { Type: "file", Caption: [], File: fileObject },
-									LastUpdatedTimeStamp: new Date(),
-								};
-								return <NAudio block={syntheticBlock} />;
-							default:
-								syntheticBlock = {
-									Type: "file",
-									Id: "",
-									HasChildren: false,
-									File: { Type: "file", Caption: [], File: fileObject },
-									LastUpdatedTimeStamp: new Date(),
-								};
-								return <File block={syntheticBlock} />;
-						}
-					})}
-				</div>
-			)}
-		</div>
-	)
-}
+					switch (attachment.Category) {
+						case "image":
+							syntheticBlock = {
+								Type: "image",
+								Id: "",
+								HasChildren: false,
+								NImage: { Type: "file", Caption: [], File: fileObject },
+								LastUpdatedTimeStamp: new Date(),
+							};
+							return <NImage block={syntheticBlock} />;
+						case "video":
+							syntheticBlock = {
+								Type: "video",
+								Id: "",
+								HasChildren: false,
+								Video: { Type: "file", Caption: [], File: fileObject },
+								LastUpdatedTimeStamp: new Date(),
+							};
+							return <Video block={syntheticBlock} />;
+						case "audio":
+							syntheticBlock = {
+								Type: "audio",
+								Id: "",
+								HasChildren: false,
+								NAudio: { Type: "file", Caption: [], File: fileObject },
+								LastUpdatedTimeStamp: new Date(),
+							};
+							return <NAudio block={syntheticBlock} />;
+						default:
+							syntheticBlock = {
+								Type: "file",
+								Id: "",
+								HasChildren: false,
+								File: { Type: "file", Caption: [], File: fileObject },
+								LastUpdatedTimeStamp: new Date(),
+							};
+							return <File block={syntheticBlock} />;
+					}
+				})}
+			</div>
+		)}
+	</div>
+)}

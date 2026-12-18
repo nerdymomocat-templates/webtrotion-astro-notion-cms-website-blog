@@ -48,83 +48,79 @@ if (urlString)
 ---
 
 <div class="bookmark no-rss" id={setId ? block.Id : undefined}>
-	{
-		url &&
-			(notDNSForbidden ? (
-				<div class="bookmark-link-container">
-					<a href={url.toString()} target="_blank" rel="noopener noreferrer" class="bookmark-card">
-						<div class="bookmark-text">
-							<div class="bookmark-title">{metadata && metadata.title}</div>
-							<div class="bookmark-description">{metadata && metadata.description}</div>
-							<div class="bookmark-caption-container">
-								<div class="bookmark-icon-container">
-									<img
-										class="inline-block max-w-full"
-										loading="lazy"
-										src={`https://www.google.com/s2/favicons?domain=${url.hostname}`}
-										alt="title"
-										decoding="async"
-									/>
-								</div>
-								<div class="bookmark-link">{url.toString()}</div>
-							</div>
-						</div>
-
-						{/*
-					Metascraper can return an emoji as an image for Twitter profile bookmarks.
-					We don't want to display it, so we filter out images from twimg.com/emoji.
-					*/}
-						{metadata && metadata.image && !metadata.image.includes("twimg.com/emoji") && (
-							<div class="bookmark-image-container">
+	{url &&
+		(notDNSForbidden ? (
+			<div class="bookmark-link-container">
+				<a href={url.toString()} target="_blank" rel="noopener noreferrer" class="bookmark-card">
+					<div class="bookmark-text">
+						<div class="bookmark-title">{metadata && metadata.title}</div>
+						<div class="bookmark-description">{metadata && metadata.description}</div>
+						<div class="bookmark-caption-container">
+							<div class="bookmark-icon-container">
 								<img
-									class="absolute! h-full w-full object-contain object-right"
+									class="inline-block max-w-full"
 									loading="lazy"
-									src={metadata.image}
+									src={`https://www.google.com/s2/favicons?domain=${url.hostname}`}
 									alt="title"
 									decoding="async"
 								/>
 							</div>
-						)}
-					</a>
-				</div>
-			) : (
-				<div class="bookmark-link-container">
-					<a href={url.toString()} target="_blank" rel="noopener noreferrer" class="bookmark-card">
-						<div class="bookmark-text">
-							<div class="bookmark-caption-container">
-								<div class="bookmark-icon-container">
-									<img
-										class="inline-block max-w-full"
-										loading="lazy"
-										src={`https://www.google.com/s2/favicons?domain=${url.hostname}`}
-										alt="title"
-										decoding="async"
-									/>
-								</div>
-								<div class="bookmark-link">{url.toString()}</div>
-							</div>
+							<div class="bookmark-link">{url.toString()}</div>
 						</div>
-					</a>
-				</div>
-			))
-	}
+					</div>
+
+					{/*
+					Metascraper can return an emoji as an image for Twitter profile bookmarks.
+					We don't want to display it, so we filter out images from twimg.com/emoji.
+					*/}
+					{metadata && metadata.image && !metadata.image.includes("twimg.com/emoji") && (
+						<div class="bookmark-image-container">
+							<img
+								class="absolute! h-full w-full object-contain object-right"
+								loading="lazy"
+								src={metadata.image}
+								alt="title"
+								decoding="async"
+							/>
+						</div>
+					)}
+				</a>
+			</div>
+		) : (
+			<div class="bookmark-link-container">
+				<a href={url.toString()} target="_blank" rel="noopener noreferrer" class="bookmark-card">
+					<div class="bookmark-text">
+						<div class="bookmark-caption-container">
+							<div class="bookmark-icon-container">
+								<img
+									class="inline-block max-w-full"
+									loading="lazy"
+									src={`https://www.google.com/s2/favicons?domain=${url.hostname}`}
+									alt="title"
+									decoding="async"
+								/>
+							</div>
+							<div class="bookmark-link">{url.toString()}</div>
+						</div>
+					</div>
+				</a>
+			</div>
+		))}
 	<Caption richTexts={bookmark?.Caption || []} block={block} />
 </div>
 
 <div class="rss-only hidden">
-	{
-		url &&
-			(metadata && metadata.title && !notDNSForbidden ? (
-				<>
-					<span>Bookmark for </span>
-					<a href={url.toString()}>{metadata.title}</a>
-				</>
-			) : (
-				<span>
-					Bookmark for <a href={url.toString()}>{url.toString()}</a>
-				</span>
-			))
-	}
+	{url &&
+		(metadata && metadata.title && !notDNSForbidden ? (
+			<>
+				<span>Bookmark for </span>
+				<a href={url.toString()}>{metadata.title}</a>
+			</>
+		) : (
+			<span>
+				Bookmark for <a href={url.toString()}>{url.toString()}</a>
+			</span>
+		))}
 </div>
 
 <style>

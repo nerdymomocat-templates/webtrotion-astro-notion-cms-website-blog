@@ -28,17 +28,13 @@ const Tag = hasChildren && renderChildren ? "div" : "p";
 	]}
 	id={setId ? block.Id : undefined}
 >
-	{
-		paragraph.RichTexts.map((richText) => (
-			<RichText richText={richText} blockID={block.Id} block={block} />
-		))
-	}
+	{paragraph.RichTexts.map((richText) => (
+		<RichText richText={richText} blockID={block.Id} block={block} />
+	))}
 	{paragraph.RichTexts.length === 0 && <br />}
-	{
-		paragraph.Children && hasChildren && renderChildren && (
-			<div class="pl-6">
-				<NotionBlocks blocks={paragraph.Children} setId={setId} renderChildren={renderChildren} />
-			</div>
-		)
-	}
+	{paragraph.Children && hasChildren && renderChildren && (
+		<div class="pl-6">
+			<NotionBlocks blocks={paragraph.Children} setId={setId} renderChildren={renderChildren} />
+		</div>
+	)}
 </Tag>

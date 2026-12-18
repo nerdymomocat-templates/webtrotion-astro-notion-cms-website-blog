@@ -21,14 +21,12 @@ const external = isExternalPost(post);
 
 <FormattedDate date={post.Date} class="post-card-date" />
 <Tag>
-	{
-		external && (
-			<a href={postLink} target="_blank" rel="nofollow noopener" aria-label="Visit external site">
-				<Icon name={"external-link"} class="h-3.5 w-3.5" aria-hidden="true" />
-				Ext
-			</a>
-		)
-	}
+	{external && (
+		<a href={postLink} target="_blank" rel="nofollow noopener" aria-label="Visit external site">
+			<Icon name={"external-link"} class="h-3.5 w-3.5" aria-hidden="true" />
+			Ext
+		</a>
+	)}
 	{post.Pinned && <Icon name={"pin"} aria-label="Pinned Post" focusable="false" fill="#D50B0D" />}
 
 	<a
@@ -43,26 +41,24 @@ const external = isExternalPost(post);
 </Tag>
 {withDesc && post.Excerpt && <q class="line-clamp-3 block italic">{post.Excerpt}</q>}
 {post.Authors !== undefined && <AuthorByline authors={post.Authors} compact={true} />}
-{
-	post.Tags && post.Tags.length > 0 && (
-		<div class="mt-1">
-			<Icon
-				class="me-1 inline-block h-4 w-4"
-				name={"tag-outline"}
-				aria-hidden="true"
-				focusable="false"
-			/>
-			{post.Tags.map((tag) => (
-				<>
-					<a
-						class={`notion-tag ${getNotionColorToTailwindColor(tag.color + "-background", true)}`}
-						aria-label={`View more blogs with the tag ${tag.name}`}
-						href={getNavLink("/tags/" + slugify(tag.name) + "/")}
-					>
-						{tag.name}
-					</a>{" "}
-				</>
-			))}
-		</div>
-	)
-}
+{post.Tags && post.Tags.length > 0 && (
+	<div class="mt-1">
+		<Icon
+			class="me-1 inline-block h-4 w-4"
+			name={"tag-outline"}
+			aria-hidden="true"
+			focusable="false"
+		/>
+		{post.Tags.map((tag) => (
+			<>
+				<a
+					class={`notion-tag ${getNotionColorToTailwindColor(tag.color + "-background", true)}`}
+					aria-label={`View more blogs with the tag ${tag.name}`}
+					href={getNavLink("/tags/" + slugify(tag.name) + "/")}
+				>
+					{tag.name}
+				</a>{" "}
+			</>
+		))}
+	</div>
+)}
