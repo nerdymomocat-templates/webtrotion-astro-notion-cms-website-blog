@@ -82,8 +82,11 @@ import { getFormattedDateWithTime } from "../../utils/date";
 import { slugify } from "../../utils/slugify";
 import { writeMdxSnippet } from "./mdx-snippet-writer";
 import { extractPageContent } from "../../lib/blog-helpers";
-import superjson from "superjson";
+import SuperJSON from "superjson";
 import { isNotionAppUrl, parseNotionPageLink } from "./urls";
+
+// Citation and footnote backlinks can form circular references to their source blocks.
+const superjson = new SuperJSON({ dedupe: true });
 
 const client = new Client({
 	auth: NOTION_API_SECRET,
